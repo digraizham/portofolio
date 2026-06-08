@@ -1,174 +1,25 @@
-import React from "react";
+"use client";
+
+import React, { useRef, useState } from "react";
 import Link from "next/link";
+import { finalProjects, minitasks } from "@/data/pelatihan"; 
 
 export default function DetailPelatihan() {
-  const finalProjects = [
-    {
-      kategori: "SQL",
-      title: "Final Project: SQL for Data Analysis",
-      format: "PDF Presentation",
-      desc: "Analisis mendalam terkait performa akuisisi pelanggan, pola konversi dari berbagai channel (Website, Mobile App, Offline Store), serta evaluasi waktu (retensi) menuju pembelian pertama guna merumuskan strategi percepatan transaksi.",
-      link: "https://drive.google.com/file/d/19oxFKSRos-f_CvEhYTeNZEn6oKZQFsn0/view?usp=sharing",
-      icon: "🗄️",
-      color: "from-blue-400 to-cyan-400",
-      glow: "rgba(59,130,246,0.15)",
-      borderColor: "group-hover:border-blue-500/50",
-    },
-    {
-      kategori: "Python",
-      title: "Final Project: Python for Data Analysis",
-      format: "PDF Presentation",
-      desc: "Eksplorasi data penjualan menggunakan Python (Pandas) untuk mengidentifikasi pola transaksi, seperti perbandingan penurunan performa 29,93% di akhir pekan (weekend) dibanding hari kerja (weekday), serta merumuskan rekomendasi promosi.",
-      link: "https://drive.google.com/file/d/1R_tW-T9y2zvYvyEN2uMAmQmoQchlstop/view?usp=sharing",
-      icon: "💻",
-      color: "from-emerald-400 to-teal-400",
-      glow: "rgba(16,185,129,0.15)",
-      borderColor: "group-hover:border-emerald-500/50",
-    },
-    {
-      kategori: "Data Viz",
-      title: "Final Project: Data Visualization",
-      format: "PDF Presentation",
-      desc: "Perancangan visualisasi data untuk evaluasi performa bisnis tahun 2022 (Net Profit 2,01 Miliar). Mencakup analisis profitabilitas produk unggulan (Mobiles & Computing) serta dominasi preferensi metode pembayaran Cash on Delivery (COD).",
-      link: "https://drive.google.com/file/d/1AMsBJiNbTWylU3rIbD8yFDrEQW1-FHyV/view?usp=sharing",
-      icon: "📊",
-      color: "from-amber-400 to-orange-400",
-      glow: "rgba(245,158,11,0.15)",
-      borderColor: "group-hover:border-amber-500/50",
-    },
-  ];
+  const finalProjectRef = useRef<HTMLDivElement>(null);
+  const minitaskRef = useRef<HTMLDivElement>(null);
 
-  const minitasks = [
-    {
-      sesi: "Sesi 2",
-      title: "Introduction to Data Analytics",
-      format: "Google Slides",
-      desc: "Pembuatan Analytical Thinking Framework untuk memecahkan masalah bisnis, seperti menganalisis penyebab penurunan akuisisi customer dan lonjakan waktu tunggu transaksi.",
-      link: "https://docs.google.com/presentation/d/1XFptjLVkB7RnhIS5xIQ1-fn6597Qrrib/edit?usp=sharing&ouid=106810007812957132184&rtpof=true&sd=true",
-      icon: "📽️",
-      color: "text-amber-400 bg-amber-500/10 border-amber-500/20",
-    },
-    {
-      sesi: "Sesi 3",
-      title: "Basic Statistics",
-      format: "Google Sheets",
-      desc: "Praktik perhitungan statistika dasar (Mean, Median, Mode, Standard Deviation, Z-Score, Percentile) untuk menganalisis data pengunjung, SLA transaksi, dan penukaran voucher.",
-      link: "https://docs.google.com/spreadsheets/d/1sDKn0I-Fl3mteQsRvB6U7npM8O_eI2vb/edit?usp=sharing&ouid=106810007812957132184&rtpof=true&sd=true",
-      icon: "📊",
-      color: "text-emerald-400 bg-emerald-500/10 border-emerald-500/20",
-    },
-    {
-      sesi: "Sesi 4",
-      title: "Intro to Problem Solving MiniTask",
-      format: "Google Slides",
-      desc: "Penerapan kerangka problem solving untuk menganalisis isu penurunan pendapatan dan lonjakan biaya operasional pada studi kasus Halojek, serta merumuskan langkah penanggulangan.",
-      link: "https://docs.google.com/presentation/d/17slQgiU7jyupbc2TEusuXP2aet_ZnYLg/edit?usp=sharing&ouid=106810007812957132184&rtpof=true&sd=true",
-      icon: "📽️",
-      color: "text-amber-400 bg-amber-500/10 border-amber-500/20",
-    },
-    {
-      sesi: "Sesi 5",
-      title: "Data Formatting and Validation",
-      format: "Google Sheets",
-      desc: "Pengolahan dataset Superstore yang meliputi proses Data Formatting, penanganan Data Duplicates, dan Data Validation menggunakan spreadsheet.",
-      link: "https://docs.google.com/spreadsheets/d/1UyXbCwJGWwOkWiaeC7_5f1IyezmyEQa-VEt6ePy1xyY/edit?usp=sharing",
-      icon: "📈",
-      color: "text-emerald-400 bg-emerald-500/10 border-emerald-500/20",
-    },
-    {
-      sesi: "Sesi 6",
-      title: "SQL Basic 1",
-      format: "Google Slides",
-      desc: 'Pengenalan dasar SQL dengan praktik membuat database "tokopaedi" dan merancang tabel "orders" beserta penentuan tipe data menggunakan PostgreSQL/BigQuery.',
-      link: "https://docs.google.com/presentation/d/1nT-FiUp3JzR76pGAdk1mnN1oZ98_184k/edit?usp=sharing&ouid=106810007812957132184&rtpof=true&sd=true",
-      icon: "📑",
-      color: "text-amber-400 bg-amber-500/10 border-amber-500/20",
-    },
-    {
-      sesi: "Sesi 7",
-      title: "SQL Basic 2",
-      format: "Google Slides",
-      desc: "Praktik query SQL dasar menggunakan klausa WHERE, LIKE, dan EXTRACT untuk memfilter data konsumen berdasarkan segment, kategori produk, dan kota.",
-      link: "https://docs.google.com/presentation/d/1CY8c12VUD-mQIyMa_0Zz21nwpxolIuFU/edit?usp=sharing&ouid=106810007812957132184&rtpof=true&sd=true",
-      icon: "📑",
-      color: "text-amber-400 bg-amber-500/10 border-amber-500/20",
-    },
-    {
-      sesi: "Sesi 8",
-      title: "SQL Basic 3",
-      format: "Google Slides",
-      desc: "Penggunaan query SQL tingkat lanjut dengan klausa AND, OR, BETWEEN, EXTRACT, dan ORDER BY untuk memfilter transaksi yang menguntungkan dan merugikan.",
-      link: "https://docs.google.com/presentation/d/1iV15PzOx3EHtQxqGBNyCoU96N1oAHwfW/edit?usp=sharing&ouid=106810007812957132184&rtpof=true&sd=true",
-      icon: "📽️",
-      color: "text-amber-400 bg-amber-500/10 border-amber-500/20",
-    },
-    {
-      sesi: "Sesi 9",
-      title: "Advanced SQL 1",
-      format: "Google Slides",
-      desc: "Praktik analisis data di SQL menggunakan fungsi agregasi seperti COUNT DISTINCT, SUM, dan GROUP BY untuk mencari produk terlaris dan merugikan.",
-      link: "https://docs.google.com/presentation/d/1Qx9jYdw-0Ps0cPBuOj3-HmlZx6jNtZbX/edit?usp=sharing&ouid=106810007812957132184&rtpof=true&sd=true",
-      icon: "📑",
-      color: "text-amber-400 bg-amber-500/10 border-amber-500/20",
-    },
-    {
-      sesi: "Sesi 10",
-      title: "Advanced SQL 2",
-      format: "Google Slides",
-      desc: "Analisis data menggunakan SQL tingkat lanjut (Subquery dan CTE) untuk menentukan kota dengan revenue tertinggi serta menghitung rata-rata spending per konsumen.",
-      link: "https://docs.google.com/presentation/d/1gjWBl7LGCWEZqZbMo8YA0XKgw_vscO-T/edit?usp=sharing&ouid=106810007812957132184&rtpof=true&sd=true",
-      icon: "📽️",
-      color: "text-amber-400 bg-amber-500/10 border-amber-500/20",
-    },
-    {
-      sesi: "Sesi 11",
-      title: "SQL Technical Interview Case Studies",
-      format: "Google Slides",
-      desc: "Penyelesaian studi kasus SQL Interview (Duplicate job listings, Card issued difference, Sending vs Opening snaps) menggunakan fungsi agregasi, CASE WHEN, dan Common Table Expressions (CTE).",
-      link: "https://docs.google.com/presentation/d/1LU9IFUl-80kHNuTgIy5AEe7xhwkHJen3/edit?usp=sharing&ouid=106810007812957132184&rtpof=true&sd=true",
-      icon: "📑",
-      color: "text-amber-400 bg-amber-500/10 border-amber-500/20",
-    },
-    {
-      sesi: "Sesi 12",
-      title: "Data Analysis with Python 1: Basic Python + Project 1",
-      format: "Google Slides",
-      desc: "Pengenalan dasar pemrograman Python menggunakan Google Colab dengan fokus pada pembuatan dan manipulasi struktur data Dictionary untuk mengelola biodata diri.",
-      link: "https://docs.google.com/presentation/d/1s4lyEtEObbF3iWAI76dgPwtUvKtLlnM_/edit?usp=sharing&ouid=106810007812957132184&rtpof=true&sd=true",
-      icon: "📽️",
-      color: "text-amber-400 bg-amber-500/10 border-amber-500/20",
-    },
-    {
-      sesi: "Sesi 13",
-      title: "Data Analysis with Python 2: Work with Numpy and Pandas Study Case",
-      format: "Google Colab",
-      desc: "Eksplorasi dan manipulasi data tabular menggunakan library Pandas, mencakup proses filtering, sorting, serta visualisasi tren data migrasi menggunakan line plot Matplotlib.",
-      link: "https://colab.research.google.com/drive/1MCzexf9-mNgSchC0Cjswssg6jbyek2Wq?usp=sharing",
-      icon: "💻",
-      color: "text-blue-400 bg-blue-500/10 border-blue-500/20",
-    },
-    {
-      sesi: "Sesi 14",
-      title: "Data Analysis with Python 3: Case Study",
-      format: "Google Colab",
-      desc: "Pengaplikasian Python dalam analisis data, meliputi pengelolaan tipe data tanggal (date), pengelompokan dengan GroupBy, pembuatan fungsi kustom pada DataFrame, serta visualisasi bar chart.",
-      link: "https://colab.research.google.com/drive/154fborKqmsg7ReYiKcbAgOUKCQBIm9lw?usp=sharing",
-      icon: "💻",
-      color: "text-blue-400 bg-blue-500/10 border-blue-500/20",
-    },
-    {
-      sesi: "Sesi 15",
-      title: "Data Visualisation 1: Basic Data Viz + Project",
-      format: "Google Slides",
-      desc: "Pembuatan visualisasi data penjualan (Sales Data), perancangan dashboard interaktif, serta penyusunan storyline bisnis komprehensif untuk menganalisis performa wilayah dan profitabilitas.",
-      link: "https://docs.google.com/presentation/d/1nFbV2cxHxwzp1y9i9eWfz3GToz5-6tms/edit?usp=sharing&ouid=106810007812957132184&rtpof=true&sd=true",
-      icon: "📑",
-      color: "text-yellow-400",
-    },
-  ];
+  // State untuk mengontrol Modal PDF Viewer
+  const [selectedPdf, setSelectedPdf] = useState<string | null>(null);
+
+  const scrollCarousel = (direction: "left" | "right", ref: React.RefObject<HTMLDivElement | null>) => {
+    if (ref.current) {
+      const scrollAmount = direction === "left" ? -360 : 360;
+      ref.current.scrollBy({ left: scrollAmount, behavior: "smooth" });
+    }
+  };
 
   return (
-    <main className="min-h-screen bg-slate-950 text-slate-300 font-sans selection:bg-blue-500/30 overflow-x-hidden relative">
+    <main className="min-h-screen bg-slate-950 text-slate-300 font-sans selection:bg-blue-500/30 overflow-x-hidden relative flex flex-col">
       {/* Background Decorative Animated Blobs */}
       <div className="absolute top-0 left-1/4 w-96 h-96 bg-blue-600/10 rounded-full blur-3xl pointer-events-none animate-pulse duration-[8000ms]"></div>
       <div className="absolute top-1/3 right-1/4 w-[500px] h-[500px] bg-purple-600/5 rounded-full blur-3xl pointer-events-none animate-pulse duration-[12000ms]"></div>
@@ -193,7 +44,6 @@ export default function DetailPelatihan() {
           Data Analysis: Fullstack Intensive
         </h1>
         <div className="max-w-3xl relative mt-6 p-5 md:p-6 rounded-2xl bg-slate-900/40 border border-slate-800/60 backdrop-blur-md overflow-hidden group hover:bg-slate-900/60 hover:border-slate-700/50 transition-all duration-300 shadow-lg shadow-black/20">
-          {/* Garis aksen vertikal di sebelah kiri */}
           <div className="absolute left-0 top-0 bottom-0 w-1 bg-gradient-to-b from-blue-500 via-purple-500 to-emerald-500 opacity-80 group-hover:opacity-100 transition-opacity"></div>
 
           <p className="text-slate-400 text-sm leading-relaxed text-justify md:text-left">
@@ -212,30 +62,131 @@ export default function DetailPelatihan() {
         </div>
       </section>
 
-      {/* Section 1: Final Project Bootcamp */}
+      {/* --- ADDED SECTION: VERIFIED BOOTCAMP CREDENTIALS --- */}
       <section className="max-w-4xl mx-auto px-6 pb-16 relative z-10">
         <div className="flex items-center gap-4 mb-8">
-          <h2 className="text-2xl md:text-3xl font-bold text-white tracking-tight bg-clip-text bg-gradient-to-r from-white to-slate-400">
-            Final Project Bootcamp
+          <h2 className="text-xl font-bold text-white tracking-tight flex items-center gap-2">
+            <span className="text-blue-500">✓</span> Verified Credentials & Awards
           </h2>
           <div className="h-px flex-1 bg-gradient-to-r from-slate-800 via-slate-900 to-transparent"></div>
         </div>
 
-        <div className="grid grid-cols-1 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+          
+          {/* 1. Best Final Project Award */}
+          <div className="group relative p-5 rounded-2xl bg-gradient-to-br from-amber-500/10 to-transparent border border-amber-500/20 backdrop-blur-sm flex flex-col justify-between hover:border-amber-500/40 transition-all duration-300 shadow-lg hover:shadow-amber-900/20">
+            <div>
+              <div className="flex justify-between items-start mb-4">
+                <span className="text-2xl">🏆</span>
+                <span className="text-[9px] font-mono bg-amber-500/20 text-amber-400 font-bold px-2 py-0.5 rounded">Best Project</span>
+              </div>
+              <h4 className="text-sm font-bold text-white mb-1">Best Final Project Team</h4>
+              <p className="text-xs text-slate-400 mb-4 leading-relaxed">Penghargaan tim terbaik atas penyusunan solusi bisnis strategis berbasis data.</p>
+            </div>
+            <div className="border-t border-slate-900/50 pt-4 mt-2">
+              <p className="text-[10px] text-slate-500 font-mono mb-1">No: 321050/DTA/LM/6/2026</p>
+              <button 
+                onClick={() => setSelectedPdf("/sertifikat-best-team.pdf")}
+                className="mt-3 w-full py-2.5 rounded-xl bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/30 text-amber-400 text-xs font-bold transition-all flex items-center justify-center gap-2"
+              >
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                Lihat Sertifikat
+              </button>
+            </div>
+          </div>
+
+          {/* 2. Certificate of Completion */}
+          <div className="group p-5 rounded-2xl bg-slate-900/30 border border-slate-900 backdrop-blur-sm flex flex-col justify-between hover:border-blue-500/40 transition-all duration-300 shadow-lg hover:shadow-blue-900/20">
+            <div>
+              <div className="flex justify-between items-start mb-4">
+                <span className="text-2xl">🎓</span>
+                <span className="text-[9px] font-mono bg-slate-800 text-slate-400 font-bold px-2 py-0.5 rounded">Official</span>
+              </div>
+              <h4 className="text-sm font-bold text-white mb-1">Certificate of Completion</h4>
+              <p className="text-xs text-slate-400 mb-4 leading-relaxed">Sertifikat kelulusan kurikulum penuh Fullstack Intensive Bootcamp Data Analysis.</p>
+            </div>
+            <div className="border-t border-slate-900/50 pt-4 mt-2">
+              <p className="text-[10px] text-slate-500 font-mono mb-1 truncate">ID: MS-4/6/2026-09xC...</p>
+              <button 
+                onClick={() => setSelectedPdf("/sertifikat-completion.pdf")}
+                className="mt-3 w-full py-2.5 rounded-xl bg-blue-500/10 hover:bg-blue-500/20 border border-blue-500/30 text-blue-400 text-xs font-bold transition-all flex items-center justify-center gap-2"
+              >
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                Lihat Sertifikat
+              </button>
+            </div>
+          </div>
+
+          {/* 3. Certificate of Mastery (Rapor) */}
+          <div className="group p-5 rounded-2xl bg-slate-900/30 border border-slate-900 backdrop-blur-sm flex flex-col justify-between hover:border-emerald-500/40 transition-all duration-300 shadow-lg hover:shadow-emerald-900/20">
+            <div>
+              <div className="flex justify-between items-start mb-4">
+                <span className="text-2xl">📊</span>
+                <span className="text-[9px] font-mono bg-slate-800 text-slate-400 font-bold px-2 py-0.5 rounded">Academic</span>
+              </div>
+              <h4 className="text-sm font-bold text-white mb-1">Certificate of Mastery</h4>
+              <p className="text-xs text-slate-400 mb-4 leading-relaxed">Rapor evaluasi dan penilaian komprehensif seluruh rangkaian pengerjaan proyek.</p>
+            </div>
+            <div className="border-t border-slate-900/50 pt-4 mt-2">
+              <p className="text-[10px] text-slate-500 font-mono mb-1">No: 320952/DTA/LM/6/2026</p>
+              <button 
+                onClick={() => setSelectedPdf("/sertifikat-rapor.pdf")}
+                className="mt-3 w-full py-2.5 rounded-xl bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/30 text-emerald-400 text-xs font-bold transition-all flex items-center justify-center gap-2"
+              >
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                Lihat Dokumen
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      {/* Section 1: Final Project Bootcamp (CAROUSEL) */}
+      <section className="max-w-6xl mx-auto w-full px-6 pb-16 relative z-10">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+          <div className="flex items-center gap-4 flex-1">
+            <h2 className="text-2xl md:text-3xl font-bold text-white tracking-tight bg-clip-text bg-gradient-to-r from-white to-slate-400">
+              Final Project Bootcamp
+            </h2>
+            <div className="h-px flex-1 bg-gradient-to-r from-slate-800 via-slate-900 to-transparent hidden sm:block"></div>
+          </div>
+          
+          <div className="flex items-center gap-3 self-end sm:self-auto">
+            <button
+              onClick={() => scrollCarousel("left", finalProjectRef)}
+              aria-label="Geser ke kiri"
+              className="w-10 h-10 rounded-xl bg-slate-900/60 border border-slate-800 flex items-center justify-center text-slate-400 hover:text-white hover:bg-slate-800 hover:border-slate-700 transition-all active:scale-95 shadow-lg"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="m15 18-6-6 6-6" /></svg>
+            </button>
+            <button
+              onClick={() => scrollCarousel("right", finalProjectRef)}
+              aria-label="Geser ke kanan"
+              className="w-10 h-10 rounded-xl bg-slate-900/60 border border-slate-800 flex items-center justify-center text-slate-400 hover:text-white hover:bg-slate-800 hover:border-slate-700 transition-all active:scale-95 shadow-lg"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="m9 18 6-6-6-6" /></svg>
+            </button>
+          </div>
+        </div>
+
+        <div
+          ref={finalProjectRef}
+          className="flex gap-6 overflow-x-auto scroll-smooth snap-x snap-mandatory pb-6 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]"
+        >
           {finalProjects.map((project, index) => (
             <div
               key={index}
-              className={`group p-6 md:p-8 rounded-3xl bg-slate-900/20 border border-slate-900 ${project.borderColor} transition-all duration-500 ease-out flex flex-col md:flex-row items-start md:items-center justify-between gap-6 relative overflow-hidden backdrop-blur-sm hover:-translate-y-1.5`}
+              className={`w-full sm:w-[400px] flex-shrink-0 snap-start group p-6 md:p-8 rounded-3xl bg-slate-900/20 border border-slate-900 ${project.borderColor} transition-all duration-500 ease-out flex flex-col justify-between relative overflow-hidden backdrop-blur-sm hover:-translate-y-1.5`}
               style={{
                 boxShadow: `hover: 0 20px 40px -15px ${project.glow}`,
               }}
             >
-              {/* Decorative Glow Canvas Effect */}
               <div
                 className={`absolute top-0 right-0 w-56 h-56 rounded-full blur-3xl opacity-40 group-hover:opacity-70 transition-all duration-700 pointer-events-none -z-10 bg-gradient-to-br ${project.color}`}
               />
 
-              <div className="flex-1">
+              <div className="flex-1 mb-8">
                 <div className="flex items-center gap-3 mb-4">
                   <div className="w-12 h-12 rounded-2xl bg-slate-950 border border-slate-800 flex items-center justify-center text-2xl shadow-inner transition-transform duration-300 group-hover:scale-110">
                     {project.icon}
@@ -244,26 +195,28 @@ export default function DetailPelatihan() {
                     <span className="px-2.5 py-0.5 rounded-full bg-slate-950 text-[10px] font-mono text-slate-400 tracking-wider uppercase border border-slate-800">
                       {project.kategori}
                     </span>
-                    <h3 className="text-xl font-bold text-white mt-1 group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-white group-hover:to-slate-300 transition-all duration-300">
-                      {project.title}
-                    </h3>
                   </div>
                 </div>
-                <p className={`text-xs font-bold mb-3 bg-gradient-to-r ${project.color} text-transparent bg-clip-text uppercase tracking-widest font-mono`}>
+                <h3 className="text-xl font-bold text-white mb-2 group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-white group-hover:to-slate-300 transition-all duration-300">
+                  {project.title}
+                </h3>
+                <p className={`text-[10px] font-bold mb-4 bg-gradient-to-r ${project.color} text-transparent bg-clip-text uppercase tracking-widest font-mono`}>
                   {project.format}
                 </p>
-                <p className="text-slate-400 text-sm leading-relaxed max-w-3xl transition-colors duration-300 group-hover:text-slate-300">{project.desc}</p>
+                <p className="text-slate-400 text-sm leading-relaxed transition-colors duration-300 group-hover:text-slate-300 line-clamp-4">
+                  {project.desc}
+                </p>
               </div>
 
-              <div className="w-full md:w-auto pt-2 md:pt-0">
+              <div className="w-full mt-auto">
                 <a
                   href={project.link}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 w-full md:w-auto px-6 py-3.5 rounded-2xl bg-slate-950 hover:bg-white text-slate-300 hover:text-slate-950 text-sm font-semibold transition-all duration-300 border border-slate-800 hover:border-white shadow-xl group/btn whitespace-nowrap"
+                  className="inline-flex items-center justify-center gap-2 w-full px-6 py-3.5 rounded-2xl bg-slate-950 hover:bg-white text-slate-300 hover:text-slate-950 text-sm font-semibold transition-all duration-300 border border-slate-800 hover:border-white shadow-xl group/btn"
                 >
                   Lihat Project
-                  <span className="group-hover/btn:translate-x-1.5 transition-transform duration-300">→</span>
+                  <span className="group-hover/btn:translate-x-1.5 transition-transform duration-300 text-base">→</span>
                 </a>
               </div>
             </div>
@@ -271,23 +224,46 @@ export default function DetailPelatihan() {
         </div>
       </section>
 
-      {/* Section 2: Minitask Bootcamp */}
-      <section className="max-w-4xl mx-auto px-6 pb-24 relative z-10">
-        <div className="flex items-center gap-4 mb-8">
-          <h2 className="text-2xl md:text-3xl font-bold text-white tracking-tight bg-clip-text bg-gradient-to-r from-white to-slate-400">Minitask Bootcamp</h2>
-          <div className="h-px flex-1 bg-gradient-to-r from-slate-800 via-slate-900 to-transparent"></div>
+      {/* Section 2: Minitask Bootcamp (CAROUSEL) */}
+      <section className="max-w-6xl mx-auto w-full px-6 pb-24 relative z-10">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+          <div className="flex items-center gap-4 flex-1">
+            <h2 className="text-2xl md:text-3xl font-bold text-white tracking-tight bg-clip-text bg-gradient-to-r from-white to-slate-400">
+              Minitask Bootcamp
+            </h2>
+            <div className="h-px flex-1 bg-gradient-to-r from-slate-800 via-slate-900 to-transparent hidden sm:block"></div>
+          </div>
+
+          <div className="flex items-center gap-3 self-end sm:self-auto">
+            <button
+              onClick={() => scrollCarousel("left", minitaskRef)}
+              aria-label="Geser ke kiri"
+              className="w-10 h-10 rounded-xl bg-slate-900/60 border border-slate-800 flex items-center justify-center text-slate-400 hover:text-white hover:bg-slate-800 hover:border-slate-700 transition-all active:scale-95 shadow-lg"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="m15 18-6-6 6-6" /></svg>
+            </button>
+            <button
+              onClick={() => scrollCarousel("right", minitaskRef)}
+              aria-label="Geser ke kanan"
+              className="w-10 h-10 rounded-xl bg-slate-900/60 border border-slate-800 flex items-center justify-center text-slate-400 hover:text-white hover:bg-slate-800 hover:border-slate-700 transition-all active:scale-95 shadow-lg"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="m9 18 6-6-6-6" /></svg>
+            </button>
+          </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div
+          ref={minitaskRef}
+          className="flex gap-6 overflow-x-auto scroll-smooth snap-x snap-mandatory pb-6 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]"
+        >
           {minitasks.map((task, index) => (
             <div
               key={index}
-              className="group p-6 md:p-8 rounded-3xl bg-slate-900/10 border border-slate-900 hover:border-slate-800/80 hover:bg-slate-900/30 hover:-translate-y-1 transition-all duration-300 ease-out flex flex-col justify-between h-full relative overflow-hidden backdrop-blur-sm hover:shadow-[0_15px_30px_-15px_rgba(59,130,246,0.08)]"
+              className="w-[85vw] sm:w-[340px] flex-shrink-0 snap-start group p-6 md:p-8 rounded-3xl bg-slate-900/10 border border-slate-900 hover:border-slate-800/80 hover:bg-slate-900/30 hover:-translate-y-1 transition-all duration-300 ease-out flex flex-col justify-between relative overflow-hidden backdrop-blur-sm hover:shadow-[0_15px_30px_-15px_rgba(59,130,246,0.08)] min-h-[350px]"
             >
-              {/* Ambient Hover Glow */}
               <div className="absolute top-0 right-0 w-32 h-32 bg-blue-500/0 group-hover:bg-blue-500/[0.03] rounded-full blur-2xl transition-all duration-500 pointer-events-none"></div>
 
-              <div>
+              <div className="mb-6">
                 <div className="flex justify-between items-start mb-6">
                   <div className="w-12 h-12 rounded-xl bg-slate-950 border border-slate-900 flex items-center justify-center text-2xl shadow-inner transition-transform duration-300 group-hover:scale-105">
                     {task.icon}
@@ -301,22 +277,68 @@ export default function DetailPelatihan() {
                 <span className={`inline-block text-[10px] font-mono font-bold mb-4 px-2.5 py-0.5 rounded border ${task.color} uppercase tracking-widest`}>
                   {task.format}
                 </span>
-                <p className="text-slate-400 text-sm leading-relaxed mb-8 group-hover:text-slate-300 transition-colors duration-300">{task.desc}</p>
+                <p className="text-slate-400 text-sm leading-relaxed group-hover:text-slate-300 transition-colors duration-300 line-clamp-4">
+                  {task.desc}
+                </p>
               </div>
 
-              <a
-                href={task.link}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 w-full px-4 py-3 rounded-xl bg-slate-950 hover:bg-blue-600/10 border border-slate-900 hover:border-blue-500/30 text-slate-400 hover:text-blue-400 text-sm font-semibold transition-all duration-300 group/btn"
-              >
-                Lihat Pekerjaan
-                <span className="group-hover/btn:translate-x-1 transition-transform duration-300">→</span>
-              </a>
+              <div className="mt-auto w-full border-t border-slate-900/60 pt-5">
+                <a
+                  href={task.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2 w-full px-4 py-3 rounded-xl bg-slate-950 hover:bg-blue-600/10 border border-slate-900 hover:border-blue-500/30 text-slate-400 hover:text-blue-400 text-sm font-semibold transition-all duration-300 group/btn"
+                >
+                  Lihat Pekerjaan
+                  <span className="group-hover/btn:translate-x-1 transition-transform duration-300">→</span>
+                </a>
+              </div>
             </div>
           ))}
         </div>
       </section>
+
+      {/* --- PDF VIEWER MODAL --- */}
+      {selectedPdf && (
+        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6 bg-slate-950/80 backdrop-blur-sm animate-fade-in">
+          <div className="relative w-full max-w-5xl h-[85vh] bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden shadow-2xl flex flex-col">
+            
+            {/* Modal Header */}
+            <div className="flex items-center justify-between px-6 py-4 border-b border-slate-800 bg-slate-950/50">
+              <div className="flex items-center gap-3">
+                <span className="text-lg">📄</span>
+                <h3 className="text-sm font-bold text-slate-200">Pratinjau Dokumen Kredensial</h3>
+              </div>
+              <div className="flex items-center gap-4">
+                {/* Fallback link jika browser di HP bermasalah merender iframe PDF */}
+                <a 
+                  href={selectedPdf} 
+                  target="_blank" 
+                  rel="noopener noreferrer" 
+                  className="text-xs font-semibold text-blue-400 hover:text-blue-300 transition-colors hidden sm:block"
+                >
+                  Buka di Tab Baru ↗
+                </a>
+                <button 
+                  onClick={() => setSelectedPdf(null)}
+                  className="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-red-500/20 hover:text-red-400 text-slate-400 transition-colors flex items-center gap-2 text-xs font-bold"
+                >
+                  Tutup ✕
+                </button>
+              </div>
+            </div>
+
+            {/* Modal Content (PDF iframe) */}
+            <div className="flex-1 w-full h-full bg-slate-950 relative">
+              <iframe 
+                src={`${selectedPdf}#view=FitH`} 
+                className="absolute inset-0 w-full h-full border-none"
+                title="Sertifikat Viewer"
+              />
+            </div>
+          </div>
+        </div>
+      )}
     </main>
   );
 }

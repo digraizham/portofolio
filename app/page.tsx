@@ -382,7 +382,7 @@ export default function DarkPortfolio() {
               <div className="flex items-center justify-between border-t border-slate-900/60 pt-5 mt-auto">
                 <span className="text-xs font-semibold text-slate-500 group-hover:text-slate-400 transition-colors">Explore Case Study</span>
                 <Link
-                  href={`/proyek#${project}`} 
+                  href={`/proyek#${project}`}
                   aria-label={`Buka detail studi kasus ${project.title}`}
                   title="Lihat detail lengkap"
                   className="w-10 h-10 rounded-xl bg-slate-950 border border-slate-800 hover:border-slate-600 hover:bg-slate-800 text-slate-400 hover:text-white flex items-center justify-center transition-all shadow-sm group-hover:translate-x-1"
@@ -622,53 +622,109 @@ export default function DarkPortfolio() {
         </div>
       </section>
 
-      {/* --- PELATIHAN SECTION (NEW) --- */}
-      <section id="training" className="max-w-5xl mx-auto px-6 py-12 border-t border-slate-900/50">
-        <div className="flex justify-between items-end mb-12">
-          <h2 className="text-3xl font-bold text-white flex items-center gap-4">
-            <span className="w-8 h-px bg-blue-500"></span> Pelatihan
-          </h2>
-          <Link href="/pelatihan" className="text-sm font-medium text-blue-400 hover:text-blue-300 transition-colors group flex items-center gap-2">
-            Detail Tugas <span className="group-hover:translate-x-1 transition-transform">→</span>
-          </Link>
+      {/* --- PELATIHAN SECTION (MINIMALIST & CLEAN) --- */}
+      <section id="training" className="max-w-5xl mx-auto px-6 py-20 border-t border-slate-900/50">
+        <div className="flex items-center gap-4 mb-10">
+          <span className="w-8 h-px bg-blue-500"></span>
+          <h2 className="text-2xl md:text-3xl font-bold text-white tracking-tight">Pelatihan & Sertifikasi</h2>
         </div>
 
-        <div className="p-8 rounded-3xl bg-slate-900/40 border border-slate-800 backdrop-blur-sm relative overflow-hidden group">
-          {/* Efek Cahaya Halus */}
-          <div className="absolute -top-10 -right-10 w-40 h-40 bg-blue-600/5 rounded-full blur-3xl group-hover:bg-blue-600/10 transition-colors pointer-events-none"></div>
+        <div className="relative group p-8 md:p-10 rounded-3xl bg-slate-900/20 border border-slate-800/60 hover:border-slate-700/80 transition-all duration-500 overflow-hidden shadow-lg shadow-black/10">
+          {/* Subtle Ambient Glow */}
+          <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-blue-500/5 rounded-full blur-[100px] pointer-events-none"></div>
 
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-8 relative z-10">
-            <div className="flex gap-6 items-start">
-              <div className="w-14 h-14 rounded-2xl bg-white border border-slate-700 flex items-center justify-center flex-shrink-0 shadow-inner overflow-hidden p-1">
+          {/* Header Kartu */}
+          <div className="flex flex-col md:flex-row gap-6 md:items-start justify-between mb-8 relative z-10">
+            <div className="flex gap-5 items-start">
+              <div className="w-14 h-14 rounded-2xl bg-white border border-slate-700 flex items-center justify-center p-2 flex-shrink-0 shadow-sm">
                 <Image src="/MySkill-logo.png" alt="MySkill Logo" width={40} height={40} className="object-contain" />
               </div>
               <div>
-                <div className="flex items-center gap-3 mb-2">
-                  <h3 className="text-xl md:text-2xl font-bold text-white leading-tight hover:text-blue-400 transition-colors">
-                    <Link href="/pelatihan">DATA ANALYSIS: FULLSTACK INTENSIVE BOOTCAMP</Link>
-                  </h3>
-                </div>
-                <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-                  <p className="text-slate-400 text-sm font-medium flex items-center gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-slate-600"></span>8 April 2026 — 29 Mei 2026
-                  </p>
-                  <span className="px-3 py-1 rounded-full bg-green-500/10 border border-green-500/20 text-green-400 text-[10px] font-bold uppercase tracking-wider flex items-center gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse"></span>
-                    Completed Bootcamp
-                  </span>
+                <h3 className="text-xl md:text-2xl font-bold text-white tracking-tight mb-3">
+                  Data Analysis: Fullstack Intensive
+                </h3>
+                <div className="flex flex-wrap gap-2 text-xs font-mono text-slate-500">
+                  <span className="px-2.5 py-1 rounded-md bg-slate-950 border border-slate-800 uppercase tracking-wider">Batch 27</span>
+                  <span className="px-2.5 py-1 rounded-md bg-slate-950 border border-slate-800 uppercase tracking-wider">Apr — Mei 2026</span>
                 </div>
               </div>
             </div>
+            
+            {/* CTA Desktop */}
+            <div className="hidden md:block">
+              <Link href="/pelatihan" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-slate-950 hover:bg-blue-600/10 text-slate-300 hover:text-blue-400 border border-slate-800 hover:border-blue-500/30 text-sm font-semibold transition-all group/btn">
+                Detail & Portofolio
+                <span className="group-hover/btn:translate-x-1 transition-transform">→</span>
+              </Link>
+            </div>
           </div>
 
-          <div className="mt-8 grid md:grid-cols-1 gap-4 pt-6 border-t border-slate-800/50 text-slate-500 text-xs italic">
-            Program Bootcamp Data Analysis: Fullstack Intensive di MySkill ini membekali saya dengan kompetensi analitik end-to-end, mulai dari perumusan
-            business problem solving, pengolahan statistik, hingga manipulasi data berskala besar menggunakan kueri SQL tingkat lanjut. Melalui rangkaian studi
-            kasus dan tiga proyek akhir, saya berhasil mengasah kemampuan data wrangling menggunakan pustaka Python seperti Pandas serta perancangan visualisasi
-            data interaktif. Seluruh proses pembelajaran ini bermuara pada kemampuan menyusun business storytelling yang komprehensif untuk memberikan
-            rekomendasi strategis (data-driven), seperti upaya percepatan akuisisi pelanggan, taktik promosi akhir pekan, dan evaluasi profitabilitas
-            operasional bisnis.
+          {/* Deskripsi Singkat & Padat */}
+          <p className="text-slate-400 text-sm leading-relaxed mb-10 max-w-3xl relative z-10">
+            Program intensif yang mengasah kompetensi analitik secara <i className="text-slate-300">end-to-end</i>. Berfokus pada perumusan <span className="text-slate-200 font-medium">business problem solving</span>, pengolahan statistik, hingga manipulasi data berskala besar menggunakan <span className="text-blue-400 font-medium">SQL</span> dan <span className="text-emerald-400 font-medium">Python</span>, serta perancangan visualisasi interaktif.
+          </p>
+
+          {/* Grid Kredensial Minimalist */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 relative z-10">
+            
+            {/* Best Project Award */}
+            <div className="p-4 rounded-2xl bg-amber-500/5 border border-amber-500/20 hover:border-amber-500/40 transition-colors flex flex-col justify-between">
+              <div className="flex items-center gap-2 mb-3">
+                <span className="text-lg">🏆</span>
+                <span className="text-[10px] font-bold text-amber-500 uppercase tracking-widest font-mono">Award</span>
+              </div>
+              <div>
+                <p className="text-sm font-bold text-slate-200">Best Final Project</p>
+                <p className="text-[9px] text-slate-500 mt-1 font-mono uppercase">ID: 321050/DTA/LM/6/2026</p>
+              </div>
+            </div>
+
+            {/* Score / Distinction */}
+            <div className="p-4 rounded-2xl bg-emerald-500/5 border border-emerald-500/20 hover:border-emerald-500/40 transition-colors flex flex-col justify-between">
+              <div className="flex items-center gap-2 mb-3">
+                <span className="text-lg">🎯</span>
+                <span className="text-[10px] font-bold text-emerald-500 uppercase tracking-widest font-mono">Score: 91</span>
+              </div>
+              <div>
+                <p className="text-sm font-bold text-slate-200">Distinction</p>
+                <p className="text-[10px] text-slate-400 mt-1 leading-tight">Penguasaan materi sangat baik</p>
+              </div>
+            </div>
+
+            {/* Certificate of Completion */}
+            <div className="p-4 rounded-2xl bg-slate-900/40 border border-slate-800 hover:border-slate-700 transition-colors flex flex-col justify-between">
+               <div className="flex items-center gap-2 mb-3">
+                <span className="text-lg">🎓</span>
+                <span className="text-[10px] font-bold text-blue-400 uppercase tracking-widest font-mono">Official</span>
+              </div>
+              <div>
+                <p className="text-sm font-bold text-slate-200">Completion</p>
+                <p className="text-[9px] text-slate-500 mt-1 font-mono uppercase truncate">ID: MS-4/6/2026-09x...</p>
+              </div>
+            </div>
+
+            {/* Certificate of Mastery */}
+            <div className="p-4 rounded-2xl bg-slate-900/40 border border-slate-800 hover:border-slate-700 transition-colors flex flex-col justify-between">
+               <div className="flex items-center gap-2 mb-3">
+                <span className="text-lg">📊</span>
+                <span className="text-[10px] font-bold text-purple-400 uppercase tracking-widest font-mono">Academic</span>
+              </div>
+              <div>
+                <p className="text-sm font-bold text-slate-200">Mastery (Rapor)</p>
+                <p className="text-[9px] text-slate-500 mt-1 font-mono uppercase">ID: 320952/DTA/LM/6/2026</p>
+              </div>
+            </div>
+
           </div>
+
+          {/* CTA Mobile */}
+          <div className="mt-8 md:hidden relative z-10">
+            <Link href="/pelatihan" className="flex items-center justify-center gap-2 w-full px-5 py-3 rounded-xl bg-slate-950 border border-slate-800 text-slate-300 text-sm font-semibold transition-all group/btn">
+              Detail & Portofolio
+              <span className="group-hover/btn:translate-x-1 transition-transform">→</span>
+            </Link>
+          </div>
+
         </div>
       </section>
 

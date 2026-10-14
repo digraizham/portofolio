@@ -5,12 +5,9 @@ import { motion } from "framer-motion";
 export default function Template({ children }: { children: React.ReactNode }) {
   return (
     <motion.div
-      // Kondisi awal sebelum halaman muncul (Transparan, turun ke bawah, dan agak blur)
-      initial={{ opacity: 0, y: 20, filter: "blur(8px)" }}
-      // Kondisi akhir saat halaman sudah muncul
+      initial={{ opacity: 0, y: 16, filter: "blur(6px)" }}
       animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-      // Pengaturan durasi dan gaya efek animasi
-      transition={{ duration: 0.6, ease: "easeOut" }}
+      transition={{ duration: 0.5, ease: [0.25, 0.46, 0.45, 0.94] }}
     >
       {children}
     </motion.div>

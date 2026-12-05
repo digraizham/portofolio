@@ -161,6 +161,6 @@ export const minitasks = [
     desc: "Pembuatan visualisasi data penjualan (Sales Data), perancangan dashboard interaktif, serta penyusunan storyline bisnis komprehensif untuk menganalisis performa wilayah dan profitabilitas.",
     link: "https://docs.google.com/presentation/d/1nFbV2cxHxwzp1y9i9eWfz3GToz5-6tms/edit?usp=sharing&ouid=106810007812957132184&rtpof=true&sd=true",
     icon: "📑",
-    color: "text-yellow-400",
+    color: "text-amber-400 bg-amber-500/10 border-amber-500/20",
   },
 ];

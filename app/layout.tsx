@@ -17,22 +17,31 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
   title: "Digra Murtaza Izham — Data Analyst & Web Developer",
   description:
-    "Portfolio profesional Digra Murtaza Izham. Fresh Graduate S1 Ilmu Komputer UNJ — menggabungkan keahlian Data Analysis dan Web Development untuk solusi digital berbasis data.",
+    "Portfolio profesional Digra Murtaza Izham (S.Kom, Ilmu Komputer UNJ) — Data Analyst & Web Developer berpengalaman dalam pengolahan data, visualisasi interaktif, otomasi dokumen, dan pengembangan web.",
   keywords: [
     "Digra Murtaza Izham",
     "Data Analyst",
     "Web Developer",
+    "Data Visualization",
     "Portfolio",
     "UNJ",
-    "Laravel",
     "Python",
     "SQL",
+    "PostgreSQL",
+    "BigQuery",
+    "Pandas",
+    "NumPy",
+    "Looker Studio",
+    "Google Sheets",
+    "Microsoft Excel",
+    "Laravel",
+    "Next.js",
   ],
   authors: [{ name: "Digra Murtaza Izham" }],
   openGraph: {
     title: "Digra Murtaza Izham — Data Analyst & Web Developer",
     description:
-      "Fresh Graduate S1 Ilmu Komputer UNJ. Data Analysis & Web Development.",
+      "Data Analyst & Web Developer — menggabungkan analisis data, visualisasi interaktif, dan rekayasa aplikasi modern.",
     type: "website",
     locale: "id_ID",
   },
@@ -48,8 +57,11 @@ export default function RootLayout({
       lang="id"
       data-scroll-behavior="smooth"
       className={`${inter.variable} ${jetbrainsMono.variable} h-full antialiased`}
+      suppressHydrationWarning
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col" suppressHydrationWarning>
+        {children}
+      </body>
     </html>
   );
 }

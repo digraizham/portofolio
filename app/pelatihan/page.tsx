@@ -1,10 +1,12 @@
 "use client";
 
-import React, { useRef, useState } from "react";
+import React, { useRef, useState, useEffect, useSyncExternalStore } from "react";
+import { createPortal } from "react-dom";
 import Link from "next/link";
-import Image from "next/image";
-import { motion, useInView } from "framer-motion";
+import { motion, useInView, AnimatePresence } from "framer-motion";
 import { finalProjects, minitasks } from "@/data/pelatihan";
+
+const emptySubscribe = () => () => {};
 
 /* Animation variants */
 const fadeUp = {
@@ -41,6 +43,25 @@ export default function DetailPelatihan() {
   const finalProjectRef = useRef<HTMLDivElement>(null);
   const minitaskRef = useRef<HTMLDivElement>(null);
   const [selectedPdf, setSelectedPdf] = useState<string | null>(null);
+  const isClient = useSyncExternalStore(
+    emptySubscribe,
+    () => true,
+    () => false
+  );
+
+  useEffect(() => {
+    if (!selectedPdf) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setSelectedPdf(null);
+    };
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [selectedPdf]);
 
   const scrollCarousel = (direction: "left" | "right", ref: React.RefObject<HTMLDivElement | null>) => {
     if (ref.current) {
@@ -300,10 +321,10 @@ export default function DetailPelatihan() {
           ref={minitaskRef}
           className="flex gap-6 overflow-x-auto scroll-smooth snap-x snap-mandatory pb-6 hide-scrollbar"
         >
-          {minitasks.map((task, index) => (
+          {minitasks.map((task) => (
             <div
-              key={index}
-              className="w-[85vw] sm:w-[340px] flex-shrink-0 snap-start group p-7 rounded-2xl glass-card hover:border-white/10 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between min-h-[350px] overflow-hidden"
+              key={task.sesi}
+              className="relative w-[85vw] sm:w-[340px] flex-shrink-0 snap-start group p-7 rounded-2xl glass-card hover:border-white/10 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between min-h-[350px] overflow-hidden"
             >
               <div className="absolute top-0 right-0 w-32 h-32 bg-blue-500/0 group-hover:bg-blue-500/[0.03] rounded-full blur-2xl transition-all duration-500 pointer-events-none" />
 
@@ -342,49 +363,70 @@ export default function DetailPelatihan() {
         </motion.div>
       </Section>
 
-      {/* PDF Viewer Modal */}
-      {selectedPdf && (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6 bg-[#030014]/80 backdrop-blur-md">
-          <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
-            animate={{ opacity: 1, scale: 1 }}
-            className="relative w-full max-w-5xl h-[85vh] bg-[#0a0a1a] border border-white/[0.06] rounded-2xl overflow-hidden shadow-2xl flex flex-col"
-          >
-            {/* Modal Header */}
-            <div className="flex items-center justify-between px-6 py-4 border-b border-white/[0.06] bg-[#030014]/60">
-              <div className="flex items-center gap-3">
-                <span className="text-lg">📄</span>
-                <h3 className="text-sm font-bold text-slate-200">Pratinjau Dokumen Kredensial</h3>
-              </div>
-              <div className="flex items-center gap-4">
-                <a
-                  href={selectedPdf}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-xs font-semibold text-blue-400 hover:text-blue-300 transition-colors hidden sm:block"
+      {/* PDF Viewer Modal (Portaled to body) */}
+      {isClient &&
+        createPortal(
+          <AnimatePresence>
+            {selectedPdf && (
+              <motion.div
+                key="pdf-viewer-modal"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.2 }}
+                onClick={() => setSelectedPdf(null)}
+                className="fixed inset-0 z-[9999] flex items-center justify-center p-4 sm:p-6 bg-[#030014]/85 backdrop-blur-md"
+                role="dialog"
+                aria-modal="true"
+                aria-label="Pratinjau Dokumen Kredensial"
+              >
+                <motion.div
+                  initial={{ opacity: 0, scale: 0.95, y: 12 }}
+                  animate={{ opacity: 1, scale: 1, y: 0 }}
+                  exit={{ opacity: 0, scale: 0.96, y: 12 }}
+                  transition={{ duration: 0.25 }}
+                  onClick={(e) => e.stopPropagation()}
+                  className="relative w-full max-w-5xl h-[85vh] bg-[#0a0a1a] border border-white/10 rounded-2xl overflow-hidden shadow-2xl flex flex-col"
                 >
-                  Buka di Tab Baru ↗
-                </a>
-                <button
-                  onClick={() => setSelectedPdf(null)}
-                  className="px-3 py-1.5 rounded-lg glass-card hover:bg-red-500/20 hover:text-red-400 text-slate-400 transition-colors flex items-center gap-2 text-xs font-bold"
-                >
-                  Tutup ✕
-                </button>
-              </div>
-            </div>
+                  {/* Modal Header */}
+                  <div className="flex items-center justify-between px-6 py-4 border-b border-white/[0.06] bg-[#030014]/80">
+                    <div className="flex items-center gap-3">
+                      <span className="text-lg">📄</span>
+                      <h3 className="text-sm font-bold text-slate-200">Pratinjau Dokumen Kredensial</h3>
+                    </div>
+                    <div className="flex items-center gap-4">
+                      <a
+                        href={selectedPdf}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-xs font-semibold text-blue-400 hover:text-blue-300 transition-colors hidden sm:block"
+                      >
+                        Buka di Tab Baru ↗
+                      </a>
+                      <button
+                        type="button"
+                        onClick={() => setSelectedPdf(null)}
+                        className="px-3 py-1.5 rounded-lg glass-card hover:bg-red-500/20 hover:text-red-400 text-slate-400 transition-colors flex items-center gap-2 text-xs font-bold cursor-pointer"
+                      >
+                        Tutup ✕
+                      </button>
+                    </div>
+                  </div>
 
-            {/* PDF iframe */}
-            <div className="flex-1 w-full h-full bg-[#030014] relative">
-              <iframe
-                src={`${selectedPdf}#view=FitH`}
-                className="absolute inset-0 w-full h-full border-none"
-                title="Sertifikat Viewer"
-              />
-            </div>
-          </motion.div>
-        </div>
-      )}
+                  {/* PDF iframe */}
+                  <div className="flex-1 w-full h-full bg-[#030014] relative">
+                    <iframe
+                      src={`${selectedPdf}#view=FitH`}
+                      className="absolute inset-0 w-full h-full border-none"
+                      title="Sertifikat Viewer"
+                    />
+                  </div>
+                </motion.div>
+              </motion.div>
+            )}
+          </AnimatePresence>,
+          document.body
+        )}
     </main>
   );
 }

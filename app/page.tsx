@@ -4,6 +4,58 @@ import React, { useState, useRef, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion, useInView, AnimatePresence } from "framer-motion";
+import { Lock } from "lucide-react";
+import { ExperienceSection } from "../components/ExperienceSection";
+import { ProjectIcon } from "../components/ProjectIcon";
+import { showcaseProjects, type AccentColor } from "../data/experience";
+import { techStackCategories } from "../data/techStack";
+
+const projectCardTheme: Record<
+  AccentColor,
+  {
+    gradient: string;
+    accentColor: string;
+    borderHover: string;
+    glowColor: string;
+    iconBg: string;
+  }
+> = {
+  blue: {
+    gradient: "from-blue-500/20 to-cyan-500/20",
+    accentColor: "text-blue-400",
+    borderHover: "hover:border-blue-500/30",
+    glowColor: "hover:shadow-[0_0_40px_-10px_rgba(59,130,246,0.25)]",
+    iconBg: "bg-blue-500/10 border-blue-500/20 text-blue-400",
+  },
+  cyan: {
+    gradient: "from-cyan-500/20 to-blue-500/20",
+    accentColor: "text-cyan-400",
+    borderHover: "hover:border-cyan-500/30",
+    glowColor: "hover:shadow-[0_0_40px_-10px_rgba(34,211,238,0.25)]",
+    iconBg: "bg-cyan-500/10 border-cyan-500/20 text-cyan-400",
+  },
+  purple: {
+    gradient: "from-purple-500/20 to-fuchsia-500/20",
+    accentColor: "text-purple-400",
+    borderHover: "hover:border-purple-500/30",
+    glowColor: "hover:shadow-[0_0_40px_-10px_rgba(168,85,247,0.25)]",
+    iconBg: "bg-purple-500/10 border-purple-500/20 text-purple-400",
+  },
+  emerald: {
+    gradient: "from-emerald-500/20 to-teal-500/20",
+    accentColor: "text-emerald-400",
+    borderHover: "hover:border-emerald-500/30",
+    glowColor: "hover:shadow-[0_0_40px_-10px_rgba(16,185,129,0.25)]",
+    iconBg: "bg-emerald-500/10 border-emerald-500/20 text-emerald-400",
+  },
+  amber: {
+    gradient: "from-amber-500/20 to-orange-500/20",
+    accentColor: "text-amber-400",
+    borderHover: "hover:border-amber-500/30",
+    glowColor: "hover:shadow-[0_0_40px_-10px_rgba(245,158,11,0.25)]",
+    iconBg: "bg-amber-500/10 border-amber-500/20 text-amber-400",
+  },
+};
 
 /* ===== ANIMATION VARIANTS ===== */
 const fadeUp = {
@@ -68,12 +120,15 @@ export default function DarkPortfolio() {
   const carouselRef = useRef<HTMLDivElement>(null);
   const certCarouselRef = useRef<HTMLDivElement>(null);
 
-  /* Scroll progress bar */
+  /* Scroll progress bar & bottom contact highlight */
   const [scrollProgress, setScrollProgress] = useState(0);
   useEffect(() => {
     const handleScroll = () => {
       const total = document.documentElement.scrollHeight - window.innerHeight;
       setScrollProgress(total > 0 ? window.scrollY / total : 0);
+      if (total > 0 && window.scrollY >= total - 80) {
+        setActiveSection("contact");
+      }
     };
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
@@ -293,9 +348,13 @@ export default function DarkPortfolio() {
                 {"  "}name: <span className="text-emerald-400">&apos;Digra Murtaza&apos;</span>,{"\n"}
                 {"  "}role: <span className="text-emerald-400">&apos;Data Analyst & Web Dev&apos;</span>,{"\n"}
                 {"  "}degree: <span className="text-emerald-400">&apos;S1 Ilmu Komputer, UNJ&apos;</span>,{"\n"}
-                {"  "}stack: [<span className="text-cyan-400">&apos;SQL&apos;</span>,{" "}
-                <span className="text-cyan-400">&apos;Python&apos;</span>,{" "}
-                <span className="text-cyan-400">&apos;Laravel&apos;</span>],{"\n"}
+                {"  "}stack: [{"\n"}
+                {"    "}<span className="text-cyan-400">&apos;Python&apos;</span>,{" "}
+                <span className="text-cyan-400">&apos;SQL&apos;</span>,{" "}
+                <span className="text-cyan-400">&apos;Pandas&apos;</span>,{"\n"}
+                {"    "}<span className="text-cyan-400">&apos;Looker Studio&apos;</span>,{" "}
+                <span className="text-cyan-400">&apos;Laravel&apos;</span>,{"\n"}
+                {"  "}],{"\n"}
                 {"  "}location: <span className="text-emerald-400">&apos;Bogor, ID&apos;</span>,{"\n"}
                 {"}"};
               </code>
@@ -305,106 +364,60 @@ export default function DarkPortfolio() {
       </section>
 
       {/* ===== TECH STACK ===== */}
-      <Section className="relative w-full max-w-6xl mx-auto px-6 py-20 z-10">
+      <Section id="tech-stack" className="relative w-full max-w-6xl mx-auto px-6 py-20 z-10">
         <SectionHeader title="Tech Stack" accent="& Tools" />
 
-        <motion.div variants={stagger} className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4">
-          {[
-            { name: "Python", url: "https://cdn.simpleicons.org/python/3776AB" },
-            { name: "Laravel", url: "https://cdn.simpleicons.org/laravel/FF2D20" },
-            { name: "SQL", url: "https://cdn.simpleicons.org/mysql/4169E1" },
-            { name: "HTML", url: "https://cdn.simpleicons.org/html5/61DAFB" },
-            { name: "PHP", url: "https://cdn.simpleicons.org/php/white" },
-            { name: "Tailwind CSS", url: "https://cdn.simpleicons.org/tailwindcss/06B6D4" },
-            { name: "Flutter", url: "https://cdn.simpleicons.org/flutter/02569B" },
-            { name: "JavaScript", url: "https://cdn.simpleicons.org/javascript/F7DF1E" },
-            { name: "Android Studio", url: "https://cdn.simpleicons.org/androidstudio/34A853" },
-            { name: "Jira", url: "https://cdn.simpleicons.org/jira/0052CC" },
-          ].map((tool, index) => (
-            <motion.div
-              key={tool.name}
-              variants={fadeUp}
-              custom={index}
-              className="group relative p-5 rounded-2xl glass-card hover-glow transition-all duration-300 flex flex-col items-center justify-center gap-3 hover:-translate-y-1"
-            >
-              <div className="w-12 h-12 flex items-center justify-center transition-transform duration-300 group-hover:scale-110">
-                <img src={tool.url} alt={tool.name} className="w-full h-full object-contain drop-shadow-md" />
+        <div className="space-y-10">
+          {techStackCategories.map((category) => (
+            <div key={category.id} className="space-y-4">
+              <div className="flex items-center gap-3">
+                <span className={`w-2 h-2 rounded-full ${category.dotClass}`} />
+                <h3 className="text-xs font-mono uppercase tracking-[0.18em] text-slate-300">
+                  {category.label}
+                </h3>
+                <div className="h-px flex-1 bg-white/[0.06]" />
+                <span
+                  className={`px-2.5 py-0.5 rounded-full border text-[10px] font-mono ${category.badgeClass}`}
+                >
+                  {category.items.length}
+                </span>
               </div>
-              <span className="text-[11px] font-mono text-slate-500 group-hover:text-slate-300 transition-colors">
-                {tool.name}
-              </span>
-            </motion.div>
+
+              <motion.div
+                variants={stagger}
+                className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4"
+              >
+                {category.items.map((tool, index) => (
+                  <motion.div
+                    key={tool.name}
+                    variants={fadeUp}
+                    custom={index}
+                    className="group relative p-5 rounded-2xl glass-card hover-glow transition-all duration-300 flex flex-col items-center justify-center gap-3 hover:-translate-y-1"
+                  >
+                    <div className="w-11 h-11 flex items-center justify-center transition-transform duration-300 group-hover:scale-110">
+                      <Image
+                        src={tool.url}
+                        alt={tool.name}
+                        width={44}
+                        height={44}
+                        className="w-full h-full object-contain drop-shadow-md"
+                      />
+                    </div>
+                    <span className="text-xs font-mono text-slate-400 group-hover:text-slate-200 transition-colors text-center">
+                      {tool.name}
+                    </span>
+                  </motion.div>
+                ))}
+              </motion.div>
+            </div>
           ))}
-        </motion.div>
+        </div>
       </Section>
 
       {/* ===== EXPERIENCE ===== */}
       <Section id="experience" className="max-w-6xl mx-auto px-6 py-20 z-10">
         <SectionHeader title="Pengalaman" accent="Profesional" />
-
-        <motion.div variants={fadeUp} custom={1} className="relative">
-          {/* Timeline connector */}
-          <div className="absolute left-8 top-0 bottom-0 w-px bg-gradient-to-b from-blue-500/50 via-blue-500/20 to-transparent hidden md:block" />
-
-          <div className="relative p-px rounded-2xl holo-border">
-            <div className="relative p-8 md:p-10 rounded-2xl bg-[#030014] flex flex-col md:flex-row gap-8 items-start">
-              {/* Icon */}
-              <div className="flex-shrink-0">
-                <div className="w-16 h-16 rounded-2xl bg-blue-500/10 flex items-center justify-center text-2xl border border-blue-500/20 shadow-[0_0_20px_rgba(59,130,246,0.15)]">
-                  💼
-                </div>
-              </div>
-
-              {/* Content */}
-              <div className="flex-grow">
-                <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
-                  <div>
-                    <h3 className="text-2xl font-bold text-white mb-1">IT Support Intern</h3>
-                    <p className="text-blue-400 font-medium tracking-wide mb-2">Komisi Informasi DKI Jakarta</p>
-                    <a
-                      href="https://drive.google.com/drive/folders/175FgvCmMN4krAftxhpk-3HUgdqq6fBlm?usp=sharing"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 text-xs text-slate-400 hover:text-blue-400 transition-colors group/link"
-                    >
-                      <span className="underline decoration-white/10 group-hover/link:decoration-blue-500 underline-offset-4 tracking-wide">
-                        Dokumen Magang
-                      </span>
-                      <span className="text-[10px] group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5 transition-transform">↗</span>
-                    </a>
-                  </div>
-                  <div className="text-left md:text-right">
-                    <span className="text-slate-500 text-xs font-mono block uppercase tracking-widest mb-1">Sep — Des 2024</span>
-                    <span className="inline-block px-2.5 py-0.5 rounded-md bg-blue-500/10 border border-blue-500/20 text-blue-400 text-[10px] font-bold uppercase tracking-wider">
-                      Magang
-                    </span>
-                  </div>
-                </div>
-
-                <div className="grid md:grid-cols-2 gap-4">
-                  {[
-                    {
-                      title: "SEO Optimization",
-                      desc: "Melakukan audit dan optimasi skor SEO pada portal berita instansi berdasarkan parameter Yoast SEO untuk memastikan visibilitas konten yang optimal secara digital.",
-                    },
-                    {
-                      title: "System Development",
-                      desc: "Membangun prototipe website cadangan menggunakan framework Laravel 6 dengan penerapan metodologi Agile dalam siklus perancangannya.",
-                    },
-                  ].map((task) => (
-                    <div
-                      key={task.title}
-                      className="p-5 rounded-xl glass-card hover:border-white/10 transition-all duration-300"
-                    >
-                      <h4 className="text-[10px] font-bold text-blue-400 uppercase tracking-[0.2em] mb-3">{task.title}</h4>
-                      <p className="text-slate-400 text-sm leading-relaxed">{task.desc}</p>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </div>
-        </motion.div>
+        <ExperienceSection />
       </Section>
 
       {/* ===== PROJECTS CAROUSEL ===== */}
@@ -421,12 +434,19 @@ export default function DarkPortfolio() {
           </motion.div>
 
           <motion.div variants={fadeUp} custom={1} className="flex items-center gap-3 self-end sm:self-auto">
+            <Link
+              href="/proyek"
+              className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl glass-card text-xs font-medium text-slate-400 hover:text-white hover:bg-white/[0.08] transition-all"
+            >
+              Semua ({showcaseProjects.length}) →
+            </Link>
             {["left", "right"].map((dir) => (
               <button
                 key={dir}
+                type="button"
                 onClick={() => scrollCarousel(dir as "left" | "right", carouselRef)}
                 aria-label={`Geser ke ${dir === "left" ? "kiri" : "kanan"}`}
-                className="w-10 h-10 rounded-xl glass-card flex items-center justify-center text-slate-400 hover:text-white hover:bg-white/[0.08] transition-all active:scale-95"
+                className="w-10 h-10 rounded-xl glass-card flex items-center justify-center text-slate-400 hover:text-white hover:bg-white/[0.08] transition-all active:scale-95 cursor-pointer"
               >
                 <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                   <path d={dir === "left" ? "m15 18-6-6 6-6" : "m9 18 6-6-6-6"} />
@@ -442,72 +462,75 @@ export default function DarkPortfolio() {
           ref={carouselRef}
           className="flex gap-6 overflow-x-auto scroll-smooth snap-x snap-mandatory pb-6 hide-scrollbar"
         >
-          {[
-            {
-              title: "Sistem Telehealth UNJ",
-              role: "Fullstack Web Developer",
-              desc: "Modul Manajemen Rekam Medis Elektronik untuk Neonatus (NICU) guna memonitor data vital klinis pasien secara real-time.",
-              logo: "/Logo 1_1.svg",
-              gradient: "from-blue-500/20 to-cyan-500/20",
-              accentColor: "text-blue-400",
-              borderHover: "hover:border-blue-500/30",
-              glowColor: "hover:shadow-[0_0_40px_-10px_rgba(59,130,246,0.25)]",
-            },
-            {
-              title: "Collagen App",
-              role: "Frontend / UI Developer",
-              desc: "Aplikasi mobile hibrida berbasis Android yang menggabungkan fitur interaksi sosial media dan platform e-commerce terpadu.",
-              logo: "/image_3ed274.png",
-              gradient: "from-emerald-500/20 to-teal-500/20",
-              accentColor: "text-emerald-400",
-              borderHover: "hover:border-emerald-500/30",
-              glowColor: "hover:shadow-[0_0_40px_-10px_rgba(16,185,129,0.25)]",
-            },
-            {
-              title: "KingDesign",
-              role: "Web Developer & Planner",
-              desc: "Platform profil bisnis, direktori jasa desain grafis, dan pemrosesan transaksi. Berhasil mencapai Top 100 PMW Nasional.",
-              logo: "/image_3e6920.png",
-              gradient: "from-amber-500/20 to-orange-500/20",
-              accentColor: "text-amber-400",
-              borderHover: "hover:border-amber-500/30",
-              glowColor: "hover:shadow-[0_0_40px_-10px_rgba(245,158,11,0.25)]",
-            },
-          ].map((project) => (
-            <div
-              key={project.title}
-              className={`w-full sm:w-[380px] flex-shrink-0 snap-start group relative p-7 rounded-2xl glass-card ${project.borderHover} ${project.glowColor} transition-all duration-500 flex flex-col justify-between hover:-translate-y-1`}
-            >
-              {/* Background glow */}
-              <div className={`absolute top-0 right-0 w-40 h-40 bg-gradient-to-br ${project.gradient} rounded-full blur-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none`} />
+          {showcaseProjects.map((project) => {
+            const theme = projectCardTheme[project.accentColor];
+            return (
+              <div
+                key={project.id}
+                className={`w-full sm:w-[380px] flex-shrink-0 snap-start group relative p-7 rounded-2xl glass-card ${theme.borderHover} ${theme.glowColor} transition-all duration-500 flex flex-col justify-between hover:-translate-y-1`}
+              >
+                {/* Background glow */}
+                <div className={`absolute top-0 right-0 w-40 h-40 bg-gradient-to-br ${theme.gradient} rounded-full blur-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none`} />
 
-              <div className="relative z-10">
-                {/* Logo */}
-                <div className="w-14 h-14 mb-5 rounded-xl bg-white/[0.03] border border-white/[0.06] flex items-center justify-center p-2.5 group-hover:scale-105 transition-transform duration-300 overflow-hidden">
-                  <Image src={project.logo} alt={project.title} width={48} height={48} className="w-full h-full object-contain" />
+                <div className="relative z-10">
+                  {/* Top Row: Logo / Icon + Confidential Badge */}
+                  <div className="flex items-start justify-between gap-3 mb-5">
+                    {project.logo ? (
+                      <div className="w-14 h-14 rounded-xl bg-white/[0.03] border border-white/[0.06] flex items-center justify-center p-2.5 group-hover:scale-105 transition-transform duration-300 overflow-hidden">
+                        <Image src={project.logo} alt={project.title} width={48} height={48} className="w-full h-full object-contain" />
+                      </div>
+                    ) : (
+                      <div className={`w-14 h-14 rounded-xl border flex items-center justify-center group-hover:scale-105 transition-transform duration-300 ${theme.iconBg}`}>
+                        <ProjectIcon icon={project.icon} className="w-7 h-7" />
+                      </div>
+                    )}
+
+                    {project.isConfidential && (
+                      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-amber-500/10 border border-amber-500/20 text-amber-300 text-[10px] font-mono uppercase tracking-wider">
+                        <Lock className="w-3 h-3" />
+                        Confidential
+                      </span>
+                    )}
+                  </div>
+
+                  <h3 className="text-xl font-bold text-white mb-1 tracking-tight leading-snug">{project.title}</h3>
+                  <p className={`text-[11px] font-mono ${theme.accentColor} mb-4 uppercase tracking-wider`}>
+                    {project.role} · {project.year}
+                  </p>
+                  <p className="text-slate-400 text-sm leading-relaxed mb-6 line-clamp-3">{project.desc}</p>
+
+                  {/* Top Stack Pills */}
+                  <div className="flex flex-wrap gap-1.5 mb-6">
+                    {project.stack.slice(0, 3).map((tech) => (
+                      <span
+                        key={tech}
+                        className="px-2.5 py-0.5 rounded-md bg-white/[0.03] border border-white/[0.06] text-[10px] font-mono text-slate-400"
+                      >
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
                 </div>
 
-                <h3 className="text-xl font-bold text-white mb-1 tracking-tight">{project.title}</h3>
-                <p className={`text-[11px] font-mono ${project.accentColor} mb-4 uppercase tracking-wider`}>{project.role}</p>
-                <p className="text-slate-400 text-sm leading-relaxed mb-8">{project.desc}</p>
+                {/* Action */}
+                <div className="relative z-10 flex items-center justify-between border-t border-white/[0.06] pt-5 mt-auto">
+                  <span className="text-xs font-medium text-slate-500 group-hover:text-slate-400 transition-colors">
+                    {project.isConfidential ? "Lihat Metodologi" : "Explore Case Study"}
+                  </span>
+                  <Link
+                    href={`/proyek#${project.id}`}
+                    aria-label={`Detail ${project.title}`}
+                    className="w-9 h-9 rounded-lg glass-card hover:bg-white/[0.08] text-slate-400 hover:text-white flex items-center justify-center transition-all group-hover:translate-x-1"
+                  >
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="M5 12h14" />
+                      <path d="m12 5 7 7-7 7" />
+                    </svg>
+                  </Link>
+                </div>
               </div>
-
-              {/* Action */}
-              <div className="relative z-10 flex items-center justify-between border-t border-white/[0.06] pt-5 mt-auto">
-                <span className="text-xs font-medium text-slate-500 group-hover:text-slate-400 transition-colors">Explore Case Study</span>
-                <Link
-                  href="/proyek"
-                  aria-label={`Detail ${project.title}`}
-                  className="w-9 h-9 rounded-lg glass-card hover:bg-white/[0.08] text-slate-400 hover:text-white flex items-center justify-center transition-all group-hover:translate-x-1"
-                >
-                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M5 12h14" />
-                    <path d="m12 5 7 7-7 7" />
-                  </svg>
-                </Link>
-              </div>
-            </div>
-          ))}
+            );
+          })}
         </motion.div>
       </Section>
 
@@ -528,9 +551,10 @@ export default function DarkPortfolio() {
             {["left", "right"].map((dir) => (
               <button
                 key={dir}
+                type="button"
                 onClick={() => scrollCarousel(dir as "left" | "right", certCarouselRef)}
-                aria-label={`Geser ${dir}`}
-                className="w-10 h-10 rounded-xl glass-card flex items-center justify-center text-slate-400 hover:text-white hover:bg-white/[0.08] transition-all active:scale-95"
+                aria-label={`Geser ke ${dir === "left" ? "kiri" : "kanan"}`}
+                className="w-10 h-10 rounded-xl glass-card flex items-center justify-center text-slate-400 hover:text-white hover:bg-white/[0.08] transition-all active:scale-95 cursor-pointer"
               >
                 <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                   <path d={dir === "left" ? "m15 18-6-6 6-6" : "m9 18 6-6-6-6"} />
@@ -780,18 +804,46 @@ export default function DarkPortfolio() {
           {/* Credential Grid */}
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 relative z-10">
             {[
-              { emoji: "🏆", label: "Award", title: "Best Final Project", detail: "ID: 321050/DTA/LM/6/2026", accent: "amber" },
-              { emoji: "🎯", label: "Score: 91", title: "Distinction", detail: "Penguasaan materi sangat baik", accent: "emerald" },
-              { emoji: "🎓", label: "Official", title: "Completion", detail: "ID: MS-4/6/2026-09x...", accent: "blue" },
-              { emoji: "📊", label: "Academic", title: "Mastery (Rapor)", detail: "ID: 320952/DTA/LM/6/2026", accent: "purple" },
+              {
+                emoji: "🏆",
+                label: "Award",
+                title: "Best Final Project",
+                detail: "ID: 321050/DTA/LM/6/2026",
+                borderHover: "hover:border-amber-500/30",
+                labelColor: "text-amber-400",
+              },
+              {
+                emoji: "🎯",
+                label: "Score: 91",
+                title: "Distinction",
+                detail: "Penguasaan materi sangat baik",
+                borderHover: "hover:border-emerald-500/30",
+                labelColor: "text-emerald-400",
+              },
+              {
+                emoji: "🎓",
+                label: "Official",
+                title: "Completion",
+                detail: "ID: MS-4/6/2026-09x...",
+                borderHover: "hover:border-blue-500/30",
+                labelColor: "text-blue-400",
+              },
+              {
+                emoji: "📊",
+                label: "Academic",
+                title: "Mastery (Rapor)",
+                detail: "ID: 320952/DTA/LM/6/2026",
+                borderHover: "hover:border-purple-500/30",
+                labelColor: "text-purple-400",
+              },
             ].map((cred) => (
               <div
                 key={cred.title}
-                className={`p-4 rounded-xl glass-card hover:border-${cred.accent}-500/30 transition-all duration-300 flex flex-col justify-between`}
+                className={`p-4 rounded-xl glass-card ${cred.borderHover} transition-all duration-300 flex flex-col justify-between`}
               >
                 <div className="flex items-center gap-2 mb-3">
                   <span className="text-lg">{cred.emoji}</span>
-                  <span className={`text-[10px] font-bold text-${cred.accent}-400 uppercase tracking-widest font-mono`}>{cred.label}</span>
+                  <span className={`text-[10px] font-bold ${cred.labelColor} uppercase tracking-widest font-mono`}>{cred.label}</span>
                 </div>
                 <div>
                   <p className="text-sm font-bold text-slate-200">{cred.title}</p>
@@ -847,8 +899,8 @@ export default function DarkPortfolio() {
             {[
               { label: "Email", href: "mailto:digraizham18@gmail.com", icon: "✉️" },
               { label: "LinkedIn", href: "https://www.linkedin.com/in/digra-murtaza-izham/", icon: "💼" },
+              { label: "GitHub", href: "https://github.com/digraizham", icon: "🐙" },
               { label: "Instagram", href: "https://www.instagram.com/digraizham/", icon: "📸" },
-              { label: "WhatsApp", href: "https://wa.me/087787211504", icon: "📱" },
             ].map((link) => (
               <a
                 key={link.label}

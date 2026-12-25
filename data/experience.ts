@@ -32,10 +32,10 @@ export interface WorkExperience {
   role: string;
   organization: string;
   subOrganization?: string;
-  period: string;
+  startDate: string;
+  endDate?: string;
   status: string;
   program?: string;
-  isCurrent: boolean;
   location: string;
   overview: string;
   accent: AccentColor;
@@ -156,10 +156,10 @@ export const workExperiences: WorkExperience[] = [
     role: "Data Analyst Intern",
     organization: "Direktorat Pengujian Promosi dan Pengendalian K3 (Dit. P3K3)",
     subOrganization: "Kementerian Ketenagakerjaan Republik Indonesia",
-    period: "Agu 2026 — Sekarang",
+    startDate: "2026-08-01",
+    endDate: "2027-02-09",
     status: "Magang",
     program: "MagangHub",
-    isCurrent: true,
     location: "Jakarta Selatan, Indonesia",
     overview:
       "Mengolah, merapikan, dan memvisualisasikan data Keselamatan dan Kesehatan Kerja (K3) serta membantu membangun perangkat digital untuk mempercepat pekerjaan pelaporan dan evaluasi internal.",
@@ -173,9 +173,9 @@ export const workExperiences: WorkExperience[] = [
     role: "IT Support Intern",
     organization: "Komisi Informasi Provinsi DKI Jakarta",
     subOrganization: "Bidang Pengelolaan Informasi & Infrastruktur IT",
-    period: "Sep — Des 2024",
+    startDate: "2024-09-01",
+    endDate: "2024-12-31",
     status: "Magang",
-    isCurrent: false,
     location: "DKI Jakarta, Indonesia",
     overview:
       "Membantu optimasi portal berita publik instansi, pembuatan prototipe website cadangan berbasis Laravel, serta dukungan operasional IT harian.",

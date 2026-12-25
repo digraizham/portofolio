@@ -7,7 +7,9 @@ import { motion, useInView, AnimatePresence } from "framer-motion";
 import { ArrowRight, ArrowUpRight, Award, BarChart3, ChevronLeft, ChevronRight, GraduationCap, Lock, Mail, Menu, Target, X } from "lucide-react";
 import { ExperienceSection } from "../components/ExperienceSection";
 import { ProjectIcon } from "../components/ProjectIcon";
-import { showcaseProjects, type AccentColor } from "../data/experience";
+import { useTime } from "@/context/TimeContext";
+import { formatDayMonthYearId, getScheduleStatus, isDateExpired } from "@/lib/time";
+import { showcaseProjects, workExperiences, type AccentColor } from "../data/experience";
 import { techStackCategories } from "../data/techStack";
 
 /* ===== BRAND SOCIAL ICONS ===== */
@@ -140,10 +142,15 @@ function SectionHeader({ title, accent, subtitle }: { title: string; accent?: st
 
 /* ===== MAIN PAGE ===== */
 export default function SunoPortfolioHome() {
+  const { todayIso, currentYear } = useTime();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("");
   const carouselRef = useRef<HTMLDivElement>(null);
   const certCarouselRef = useRef<HTMLDivElement>(null);
+
+  const activeExperience = workExperiences.find(
+    (exp) => getScheduleStatus(todayIso, exp.startDate, exp.endDate) === "ongoing"
+  );
 
   /* Scroll progress bar, transparent nav state & bottom contact highlight */
   const [scrollProgress, setScrollProgress] = useState(0);
@@ -197,7 +204,17 @@ export default function SunoPortfolioHome() {
     { href: "#contact", label: "Kontak" },
   ];
 
-  const certificates = [
+  const certificates: {
+    title: string;
+    issuer: string;
+    date: string;
+    expiresAt?: string;
+    id: string;
+    link: string;
+    logo: string;
+    tags: string[];
+    tagStyle: string;
+  }[] = [
     {
       title: "SQL (Advanced)",
       issuer: "HackerRank",
@@ -232,6 +249,7 @@ export default function SunoPortfolioHome() {
       title: "LOT EPT (TOEFL Prediction)",
       issuer: "Lembaga Bahasa LIA",
       date: "20 Desember 2025",
+      expiresAt: "2026-06-20",
       id: "00063/LOT EPT-10/12/2025/BGR",
       link: "https://drive.google.com/file/d/137EJPf7UzluLo0IK_S3VM_ObSAM3tOCw/view",
       logo: "https://i0.wp.com/liayogyakarta.com/wp-content/uploads/2019/12/logo-lia.webp",
@@ -394,10 +412,22 @@ export default function SunoPortfolioHome() {
                 className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.06] border border-white/15 text-[12px] font-medium text-[#f7f4ef]"
               >
                 <span className="relative flex h-2 w-2" aria-hidden="true">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#02d95c] opacity-75" />
-                  <span className="relative inline-flex rounded-full h-2 w-2 bg-[#02d95c]" />
+                  <span
+                    className={`animate-ping absolute inline-flex h-full w-full rounded-full opacity-75 ${
+                      activeExperience ? "bg-[#fd429c]" : "bg-[#02d95c]"
+                    }`}
+                  />
+                  <span
+                    className={`relative inline-flex rounded-full h-2 w-2 ${
+                      activeExperience ? "bg-[#fd429c]" : "bg-[#02d95c]"
+                    }`}
+                  />
                 </span>
-                <span>Available for Work · Data Analyst &amp; Web Developer</span>
+                <span>
+                  {activeExperience
+                    ? `${activeExperience.role} (${activeExperience.program ?? activeExperience.status}) · Open to Opportunities`
+                    : "Available for Work · Data Analyst & Web Developer"}
+                </span>
               </motion.div>
 
               {/* Editorial Serif Display Headline (Solid Warm Ivory, No Text Gradient) */}
@@ -644,6 +674,25 @@ export default function SunoPortfolioHome() {
                   <p>
                     Diterbitkan: <span className="text-[#c2c2c1]">{cert.date}</span>
                   </p>
+                  {cert.expiresAt && (
+                    <p>
+                      {isDateExpired(todayIso, cert.expiresAt) ? (
+                        <>
+                          Kedaluwarsa:{" "}
+                          <span className="text-[#f7b277]">
+                            {formatDayMonthYearId(cert.expiresAt)}
+                          </span>
+                        </>
+                      ) : (
+                        <>
+                          Berlaku hingga:{" "}
+                          <span className="text-[#02d95c]">
+                            {formatDayMonthYearId(cert.expiresAt)}
+                          </span>
+                        </>
+                      )}
+                    </p>
+                  )}
                 </div>
               </div>
 
@@ -877,7 +926,7 @@ export default function SunoPortfolioHome() {
 
         {/* Footer Rule & Bottom Row */}
         <div className="border-t border-[#333335] pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-[13px] text-[#c2c2c1]">
-          <p className="text-[#a3a3a3]">&copy; 2026 Digra Murtaza Izham</p>
+          <p className="text-[#a3a3a3]">&copy; {currentYear} Digra Murtaza Izham</p>
           <div className="flex items-center gap-5">
             <Link href="/proyek" className="hover:text-[#fcfbf9] transition-colors">
               Proyek

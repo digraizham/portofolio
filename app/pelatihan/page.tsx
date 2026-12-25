@@ -23,6 +23,7 @@ import {
   X,
 } from "lucide-react";
 import { finalProjects, minitasks } from "@/data/pelatihan";
+import { useTime } from "@/context/TimeContext";
 
 const emptySubscribe = () => () => {};
 
@@ -90,6 +91,7 @@ function MinitaskIcon({
 }
 
 export default function DetailPelatihan() {
+  const { currentYear } = useTime();
   const finalProjectRef = useRef<HTMLDivElement>(null);
   const minitaskRef = useRef<HTMLDivElement>(null);
   const [selectedPdf, setSelectedPdf] = useState<string | null>(null);
@@ -472,7 +474,7 @@ export default function DetailPelatihan() {
       {/* Footer */}
       <footer className="mt-auto border-t border-[#28282a] py-8 text-center bg-[#101012]">
         <p className="text-[#a3a3a3] text-[12px] font-mono">
-          &copy; 2026 Digra Murtaza Izham · Built with Next.js &amp; Framer Motion
+          &copy; {currentYear} Digra Murtaza Izham · Built with Next.js &amp; Framer Motion
         </p>
       </footer>
 

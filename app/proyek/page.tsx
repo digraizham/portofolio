@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import { showcaseProjects, type AccentColor } from "../../data/experience";
 import { ProjectIcon } from "../../components/ProjectIcon";
+import { useTime } from "@/context/TimeContext";
 
 /* Custom GitHub Icon */
 const GithubIcon = ({ className }: { className?: string }) => (
@@ -80,6 +81,7 @@ const accentMap: Record<
 };
 
 export default function ProyekPage() {
+  const { currentYear } = useTime();
   const [currentIndex, setCurrentIndex] = useState(0);
   const [direction, setDirection] = useState(0);
 
@@ -465,7 +467,7 @@ export default function ProyekPage() {
       {/* Footer */}
       <footer className="mt-auto border-t border-[#28282a] py-8 text-center bg-[#101012]">
         <p className="text-[#a3a3a3] text-[12px] font-mono">
-          &copy; 2026 Digra Murtaza Izham · Built with Next.js &amp; Framer Motion
+          &copy; {currentYear} Digra Murtaza Izham · Built with Next.js &amp; Framer Motion
         </p>
       </footer>
     </main>

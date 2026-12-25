@@ -21,6 +21,8 @@ import {
   type AccentColor,
   type ExperienceDeliverable,
 } from "../data/experience";
+import { useTime } from "@/context/TimeContext";
+import { formatDateRangeId, getScheduleStatus } from "@/lib/time";
 import { ProjectIcon } from "./ProjectIcon";
 
 const accentStyles: Record<
@@ -86,6 +88,7 @@ const cardVariants = {
 const emptySubscribe = () => () => {};
 
 export function ExperienceSection() {
+  const { todayIso } = useTime();
   const [selectedProject, setSelectedProject] =
     useState<ExperienceDeliverable | null>(null);
   const isClient = useSyncExternalStore(
@@ -121,80 +124,93 @@ export function ExperienceSection() {
         />
 
         <div className="space-y-8">
-          {workExperiences.map((exp, idx) => (
-            <motion.div
-              key={exp.id}
-              variants={cardVariants}
-              custom={idx + 1}
-              className="relative md:pl-16"
-            >
-              {/* Timeline Node (Desktop) */}
-              <div
-                aria-hidden="true"
-                className={`hidden md:flex absolute left-0 top-7 w-[44px] h-[44px] rounded-full border items-center justify-center z-10 ${
-                  exp.isCurrent
-                    ? "bg-[#421e32] border-[#fd9fcb]/35 text-[#fd9fcb]"
-                    : "bg-[#19191b] border-[#303032] text-[#a3a3a3]"
-                }`}
+          {workExperiences.map((exp, idx) => {
+            const scheduleStatus = getScheduleStatus(
+              todayIso,
+              exp.startDate,
+              exp.endDate
+            );
+            const isCurrent = scheduleStatus === "ongoing";
+            const periodLabel = formatDateRangeId(
+              exp.startDate,
+              exp.endDate,
+              scheduleStatus
+            );
+
+            return (
+              <motion.div
+                key={exp.id}
+                variants={cardVariants}
+                custom={idx + 1}
+                className="relative md:pl-16"
               >
-                {exp.isCurrent ? (
-                  <Briefcase className="w-4 h-4" />
-                ) : (
-                  <Building2 className="w-4 h-4" />
-                )}
-              </div>
+                {/* Timeline Node (Desktop) */}
+                <div
+                  aria-hidden="true"
+                  className={`hidden md:flex absolute left-0 top-7 w-[44px] h-[44px] rounded-full border items-center justify-center z-10 ${
+                    isCurrent
+                      ? "bg-[#421e32] border-[#fd9fcb]/35 text-[#fd9fcb]"
+                      : "bg-[#19191b] border-[#303032] text-[#a3a3a3]"
+                  }`}
+                >
+                  {isCurrent ? (
+                    <Briefcase className="w-4 h-4" />
+                  ) : (
+                    <Building2 className="w-4 h-4" />
+                  )}
+                </div>
 
-              {/* Experience Card (Suno Plan / Premier Plan Card) */}
-              <div
-                className={
-                  exp.isCurrent
-                    ? "relative rounded-[24px] bg-[#171116] border border-[#fd9fcb]/25 p-6 sm:p-8 overflow-hidden"
-                    : "relative rounded-[24px] bg-[#19191b] border border-[#303032] p-6 sm:p-8 overflow-hidden"
-                }
-              >
-                {/* Top Row: Role, Organization & Period Metadata */}
-                <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-5 pb-6 mb-6 border-b border-[#28282a]">
-                  <div className="space-y-2.5">
-                    <div className="flex flex-wrap items-center gap-2">
-                      {exp.isCurrent && (
-                        <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-[6px] bg-[#183526] text-[#02d95c] text-[11px] font-semibold">
-                          <span className="w-1.5 h-1.5 rounded-full bg-[#02d95c]" />
-                          Sedang Berlangsung
+                {/* Experience Card (Suno Plan / Premier Plan Card) */}
+                <div
+                  className={
+                    isCurrent
+                      ? "relative rounded-[24px] bg-[#171116] border border-[#fd9fcb]/25 p-6 sm:p-8 overflow-hidden"
+                      : "relative rounded-[24px] bg-[#19191b] border border-[#303032] p-6 sm:p-8 overflow-hidden"
+                  }
+                >
+                  {/* Top Row: Role, Organization & Period Metadata */}
+                  <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-5 pb-6 mb-6 border-b border-[#28282a]">
+                    <div className="space-y-2.5">
+                      <div className="flex flex-wrap items-center gap-2">
+                        {isCurrent && (
+                          <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-[6px] bg-[#183526] text-[#02d95c] text-[11px] font-semibold">
+                            <span className="w-1.5 h-1.5 rounded-full bg-[#02d95c]" />
+                            Sedang Berlangsung
+                          </span>
+                        )}
+                        <span className="inline-flex items-center px-2.5 py-0.5 rounded-[6px] bg-[#252529] border border-[#303032] text-[#c2c2c1] text-[11px] font-medium">
+                          {exp.status}
                         </span>
-                      )}
-                      <span className="inline-flex items-center px-2.5 py-0.5 rounded-[6px] bg-[#252529] border border-[#303032] text-[#c2c2c1] text-[11px] font-medium">
-                        {exp.status}
-                      </span>
-                      {exp.program && (
-                        <span className="inline-flex items-center px-2.5 py-0.5 rounded-[6px] bg-[#421e32] text-[#fd429c] text-[11px] font-semibold">
-                          {exp.program}
-                        </span>
-                      )}
-                    </div>
+                        {exp.program && (
+                          <span className="inline-flex items-center px-2.5 py-0.5 rounded-[6px] bg-[#421e32] text-[#fd429c] text-[11px] font-semibold">
+                            {exp.program}
+                          </span>
+                        )}
+                      </div>
 
-                    <h3 className="text-[24px] sm:text-[28px] font-medium text-[#fcfbf9] tracking-[-0.015em] leading-snug">
-                      {exp.role}
-                    </h3>
+                      <h3 className="text-[24px] sm:text-[28px] font-medium text-[#fcfbf9] tracking-[-0.015em] leading-snug">
+                        {exp.role}
+                      </h3>
 
-                    <div className="space-y-1">
-                      <p className="text-[#f7f4ef] font-medium text-sm sm:text-[15px] flex items-center gap-2">
-                        <Building2 className="w-4 h-4 flex-shrink-0 text-[#fd9fcb]" />
-                        <span>{exp.organization}</span>
-                      </p>
-                      {exp.subOrganization && (
-                        <p className="text-[13px] text-[#a3a3a3] pl-6">
-                          {exp.subOrganization}
+                      <div className="space-y-1">
+                        <p className="text-[#f7f4ef] font-medium text-sm sm:text-[15px] flex items-center gap-2">
+                          <Building2 className="w-4 h-4 flex-shrink-0 text-[#fd9fcb]" />
+                          <span>{exp.organization}</span>
                         </p>
-                      )}
+                        {exp.subOrganization && (
+                          <p className="text-[13px] text-[#a3a3a3] pl-6">
+                            {exp.subOrganization}
+                          </p>
+                        )}
+                      </div>
                     </div>
-                  </div>
 
-                  {/* Right Meta Pills */}
-                  <div className="flex flex-row flex-wrap lg:flex-col lg:items-end gap-2 text-xs">
-                    <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#252529] border border-[#303032] text-[#f7f4ef] font-mono tabular-nums">
-                      <Calendar className="w-3.5 h-3.5 text-[#a3a3a3]" />
-                      <span>{exp.period}</span>
-                    </div>
+                    {/* Right Meta Pills */}
+                    <div className="flex flex-row flex-wrap lg:flex-col lg:items-end gap-2 text-xs">
+                      <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#252529] border border-[#303032] text-[#f7f4ef] font-mono tabular-nums">
+                        <Calendar className="w-3.5 h-3.5 text-[#a3a3a3]" />
+                        <span>{periodLabel}</span>
+                      </div>
                     <div className="inline-flex items-center gap-1.5 px-2.5 py-1 text-[#a3a3a3]">
                       <MapPin className="w-3.5 h-3.5 text-[#a3a3a3]" />
                       <span>{exp.location}</span>
@@ -317,7 +333,8 @@ export function ExperienceSection() {
                 )}
               </div>
             </motion.div>
-          ))}
+            );
+          })}
         </div>
       </div>
 

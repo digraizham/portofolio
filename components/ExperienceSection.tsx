@@ -29,85 +29,56 @@ const accentStyles: Record<
     iconBg: string;
     iconText: string;
     badge: string;
-    borderHover: string;
-    glow: string;
-    spotlight: string;
-    ring: string;
     numBadge: string;
-    button: string;
+    aura: string;
   }
 > = {
   blue: {
-    iconBg: "bg-blue-500/15 border-blue-400/30",
-    iconText: "text-blue-400",
-    badge: "bg-blue-500/10 text-blue-300 border-blue-400/25",
-    borderHover: "hover:border-blue-400/35",
-    glow: "from-blue-500/20 to-cyan-500/10",
-    spotlight: "bg-blue-500/20",
-    ring: "shadow-[0_24px_80px_-20px_rgba(59,130,246,0.35)]",
-    numBadge: "bg-blue-500/15 text-blue-300 border-blue-400/20",
-    button:
-      "from-blue-600 to-cyan-600 hover:from-blue-500 hover:to-cyan-500 shadow-blue-600/25",
+    iconBg: "bg-[#252529] border-[#333335]",
+    iconText: "text-[#eaf5f5]",
+    badge: "bg-[#252529] text-[#eaf5f5] border-[#333335]",
+    numBadge: "bg-[#252529] text-[#eaf5f5] border-[#333335]",
+    aura: "from-[#eaf5f5]/10 via-transparent to-transparent",
   },
   cyan: {
-    iconBg: "bg-cyan-500/15 border-cyan-400/30",
-    iconText: "text-cyan-400",
-    badge: "bg-cyan-500/10 text-cyan-300 border-cyan-400/25",
-    borderHover: "hover:border-cyan-400/35",
-    glow: "from-cyan-500/20 to-blue-500/10",
-    spotlight: "bg-cyan-500/20",
-    ring: "shadow-[0_24px_80px_-20px_rgba(34,211,238,0.35)]",
-    numBadge: "bg-cyan-500/15 text-cyan-300 border-cyan-400/20",
-    button:
-      "from-cyan-600 to-blue-600 hover:from-cyan-500 hover:to-blue-500 shadow-cyan-600/25",
+    iconBg: "bg-[#252529] border-[#333335]",
+    iconText: "text-[#eaf5f5]",
+    badge: "bg-[#252529] text-[#eaf5f5] border-[#333335]",
+    numBadge: "bg-[#252529] text-[#eaf5f5] border-[#333335]",
+    aura: "from-[#eaf5f5]/10 via-transparent to-transparent",
   },
   purple: {
-    iconBg: "bg-purple-500/15 border-purple-400/30",
-    iconText: "text-purple-400",
-    badge: "bg-purple-500/10 text-purple-300 border-purple-400/25",
-    borderHover: "hover:border-purple-400/35",
-    glow: "from-purple-500/20 to-fuchsia-500/10",
-    spotlight: "bg-purple-500/20",
-    ring: "shadow-[0_24px_80px_-20px_rgba(168,85,247,0.35)]",
-    numBadge: "bg-purple-500/15 text-purple-300 border-purple-400/20",
-    button:
-      "from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 shadow-purple-600/25",
+    iconBg: "bg-[#421e32] border-[#fd429c]/25",
+    iconText: "text-[#fd9fcb]",
+    badge: "bg-[#421e32] text-[#fd9fcb] border-[#fd429c]/25",
+    numBadge: "bg-[#421e32] text-[#fd9fcb] border-[#fd429c]/25",
+    aura: "from-[#e64468]/15 via-transparent to-transparent",
   },
   emerald: {
-    iconBg: "bg-emerald-500/15 border-emerald-400/30",
-    iconText: "text-emerald-400",
-    badge: "bg-emerald-500/10 text-emerald-300 border-emerald-400/25",
-    borderHover: "hover:border-emerald-400/35",
-    glow: "from-emerald-500/20 to-teal-500/10",
-    spotlight: "bg-emerald-500/20",
-    ring: "shadow-[0_24px_80px_-20px_rgba(16,185,129,0.35)]",
-    numBadge: "bg-emerald-500/15 text-emerald-300 border-emerald-400/20",
-    button:
-      "from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 shadow-emerald-600/25",
+    iconBg: "bg-[#183526] border-[#02d95c]/25",
+    iconText: "text-[#02d95c]",
+    badge: "bg-[#183526] text-[#02d95c] border-[#02d95c]/25",
+    numBadge: "bg-[#183526] text-[#02d95c] border-[#02d95c]/25",
+    aura: "from-[#02d95c]/12 via-transparent to-transparent",
   },
   amber: {
-    iconBg: "bg-amber-500/15 border-amber-400/30",
-    iconText: "text-amber-400",
-    badge: "bg-amber-500/10 text-amber-300 border-amber-400/25",
-    borderHover: "hover:border-amber-400/35",
-    glow: "from-amber-500/20 to-orange-500/10",
-    spotlight: "bg-amber-500/20",
-    ring: "shadow-[0_24px_80px_-20px_rgba(245,158,11,0.3)]",
-    numBadge: "bg-amber-500/15 text-amber-300 border-amber-400/20",
-    button:
-      "from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 shadow-amber-500/25",
+    iconBg: "bg-[#3a2216] border-[#e66121]/30",
+    iconText: "text-[#f7b277]",
+    badge: "bg-[#3a2216] text-[#f7b277] border-[#e66121]/30",
+    numBadge: "bg-[#3a2216] text-[#f7b277] border-[#e66121]/30",
+    aura: "from-[#e66121]/16 via-transparent to-transparent",
   },
 };
 
 const cardVariants = {
-  hidden: { opacity: 0, y: 28 },
+  hidden: { opacity: 0, y: 20 },
   visible: (i: number) => ({
     opacity: 1,
     y: 0,
     transition: {
-      delay: i * 0.12,
-      duration: 0.6,
-      ease: [0.25, 0.46, 0.45, 0.94] as const,
+      delay: i * 0.08,
+      duration: 0.45,
+      ease: [0.22, 1, 0.36, 1] as const,
     },
   }),
 };
@@ -146,10 +117,10 @@ export function ExperienceSection() {
         {/* Vertical Timeline Rail (Desktop) */}
         <div
           aria-hidden="true"
-          className="hidden md:block absolute left-[23px] top-6 bottom-6 w-px bg-gradient-to-b from-cyan-400/60 via-blue-500/35 to-transparent"
+          className="hidden md:block absolute left-[21px] top-6 bottom-6 w-px bg-[#28282a]"
         />
 
-        <div className="space-y-10">
+        <div className="space-y-8">
           {workExperiences.map((exp, idx) => (
             <motion.div
               key={exp.id}
@@ -160,221 +131,197 @@ export function ExperienceSection() {
               {/* Timeline Node (Desktop) */}
               <div
                 aria-hidden="true"
-                className="hidden md:flex absolute left-0 top-7 w-12 h-12 rounded-2xl bg-[#030014] border border-white/10 items-center justify-center z-10 shadow-lg"
+                className={`hidden md:flex absolute left-0 top-7 w-[44px] h-[44px] rounded-full border items-center justify-center z-10 ${
+                  exp.isCurrent
+                    ? "bg-[#421e32] border-[#fd9fcb]/35 text-[#fd9fcb]"
+                    : "bg-[#19191b] border-[#303032] text-[#a3a3a3]"
+                }`}
               >
                 {exp.isCurrent ? (
-                  <div className="relative flex items-center justify-center w-9 h-9 rounded-xl bg-cyan-500/15 border border-cyan-400/30">
-                    <span className="animate-ping absolute inline-flex h-3 w-3 rounded-full bg-cyan-400 opacity-60" />
-                    <Briefcase className="w-4 h-4 text-cyan-300 relative z-10" />
-                  </div>
+                  <Briefcase className="w-4 h-4" />
                 ) : (
-                  <div className="flex items-center justify-center w-9 h-9 rounded-xl bg-blue-500/10 border border-blue-500/20">
-                    <Building2 className="w-4 h-4 text-blue-400" />
-                  </div>
+                  <Building2 className="w-4 h-4" />
                 )}
               </div>
 
-              {/* Experience Card */}
+              {/* Experience Card (Suno Plan / Premier Plan Card) */}
               <div
                 className={
                   exp.isCurrent
-                    ? "relative p-px rounded-3xl holo-border shadow-[0_0_50px_-20px_rgba(34,211,238,0.28)]"
-                    : "relative rounded-3xl glass-card hover:border-white/15 transition-all duration-500"
+                    ? "relative rounded-[24px] bg-[#171116] border border-[#fd9fcb]/25 p-6 sm:p-8 overflow-hidden"
+                    : "relative rounded-[24px] bg-[#19191b] border border-[#303032] p-6 sm:p-8 overflow-hidden"
                 }
               >
-                <div
-                  className={
-                    exp.isCurrent
-                      ? "relative p-6 sm:p-8 md:p-10 rounded-[calc(1.5rem-1px)] bg-[#050218]/95 overflow-hidden"
-                      : "relative p-6 sm:p-8 md:p-10 rounded-3xl overflow-hidden"
-                  }
-                >
-                  {/* Subtle Corner Aura */}
-                  <div
-                    aria-hidden="true"
-                    className={`absolute -top-24 -right-24 w-72 h-72 rounded-full blur-3xl pointer-events-none ${
-                      exp.isCurrent ? "bg-cyan-500/[0.08]" : "bg-blue-500/[0.05]"
-                    }`}
-                  />
-
-                  {/* Top Row: Role, Organization & Period Metadata */}
-                  <div className="relative z-10 flex flex-col lg:flex-row lg:items-start justify-between gap-5 pb-6 mb-6 border-b border-white/[0.06]">
-                    <div className="space-y-2">
-                      <div className="flex flex-wrap items-center gap-2 mb-1">
-                        {exp.isCurrent && (
-                          <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-emerald-400 text-[10px] font-mono font-semibold uppercase tracking-wider">
-                            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                            Sedang Berlangsung
-                          </span>
-                        )}
-                        <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-300 text-[10px] font-mono font-semibold uppercase tracking-wider">
-                          {exp.status}
+                {/* Top Row: Role, Organization & Period Metadata */}
+                <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-5 pb-6 mb-6 border-b border-[#28282a]">
+                  <div className="space-y-2.5">
+                    <div className="flex flex-wrap items-center gap-2">
+                      {exp.isCurrent && (
+                        <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-[6px] bg-[#183526] text-[#02d95c] text-[11px] font-semibold">
+                          <span className="w-1.5 h-1.5 rounded-full bg-[#02d95c]" />
+                          Sedang Berlangsung
                         </span>
-                        {exp.program && (
-                          <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-cyan-500/10 border border-cyan-400/25 text-cyan-300 text-[10px] font-mono font-semibold tracking-wider">
-                            {exp.program}
-                          </span>
-                        )}
-                      </div>
-
-                      <h3 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">
-                        {exp.role}
-                      </h3>
-
-                      <div className="space-y-1">
-                        <p className="text-cyan-400 font-semibold text-sm sm:text-base flex items-center gap-2">
-                          <Building2 className="w-4 h-4 flex-shrink-0 text-cyan-400/80" />
-                          <span>{exp.organization}</span>
-                        </p>
-                        {exp.subOrganization && (
-                          <p className="text-xs text-slate-500 pl-6">
-                            {exp.subOrganization}
-                          </p>
-                        )}
-                      </div>
+                      )}
+                      <span className="inline-flex items-center px-2.5 py-0.5 rounded-[6px] bg-[#252529] border border-[#303032] text-[#c2c2c1] text-[11px] font-medium">
+                        {exp.status}
+                      </span>
+                      {exp.program && (
+                        <span className="inline-flex items-center px-2.5 py-0.5 rounded-[6px] bg-[#421e32] text-[#fd429c] text-[11px] font-semibold">
+                          {exp.program}
+                        </span>
+                      )}
                     </div>
 
-                    {/* Right Meta Pills */}
-                    <div className="flex flex-row flex-wrap lg:flex-col lg:items-end gap-2.5 text-xs">
-                      <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-white/[0.04] border border-white/[0.08] text-slate-200 font-mono">
-                        <Calendar className="w-3.5 h-3.5 text-cyan-400" />
-                        <span>{exp.period}</span>
-                      </div>
-                      <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-slate-400">
-                        <MapPin className="w-3.5 h-3.5 text-slate-500" />
-                        <span>{exp.location}</span>
-                      </div>
-                      {exp.documentLink && (
-                        <a
-                          href={exp.documentLink.href}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-500/10 hover:bg-blue-500/20 border border-blue-500/20 text-blue-300 hover:text-blue-200 transition-colors font-medium"
-                        >
-                          <span>{exp.documentLink.label}</span>
-                          <ArrowUpRight className="w-3.5 h-3.5" />
-                        </a>
+                    <h3 className="text-[24px] sm:text-[28px] font-medium text-[#fcfbf9] tracking-[-0.015em] leading-snug">
+                      {exp.role}
+                    </h3>
+
+                    <div className="space-y-1">
+                      <p className="text-[#f7f4ef] font-medium text-sm sm:text-[15px] flex items-center gap-2">
+                        <Building2 className="w-4 h-4 flex-shrink-0 text-[#fd9fcb]" />
+                        <span>{exp.organization}</span>
+                      </p>
+                      {exp.subOrganization && (
+                        <p className="text-[13px] text-[#a3a3a3] pl-6">
+                          {exp.subOrganization}
+                        </p>
                       )}
                     </div>
                   </div>
 
-                  {/* Overview */}
-                  <p className="relative z-10 text-slate-400 text-sm sm:text-[15px] leading-relaxed mb-6 max-w-3xl">
-                    {exp.overview}
-                  </p>
-
-                  {/* Interactive Project Cards Grid */}
-                  {exp.projects && exp.projects.length > 0 && (
-                    <div className="relative z-10">
-                      <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
-                        <div className="flex items-center gap-2 text-[11px] font-mono uppercase tracking-[0.2em] text-slate-400">
-                          <Layers className="w-3.5 h-3.5 text-cyan-400" />
-                          <span>Proyek Utama ({exp.projects.length})</span>
-                        </div>
-                        {exp.confidentialBanner && (
-                          <span className="inline-flex items-center gap-1.5 text-[11px] text-slate-500">
-                            <Lock className="w-3 h-3 text-amber-400/80" />
-                            <span>Internal · tanpa data asli</span>
-                          </span>
-                        )}
-                      </div>
-
-                      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                        {exp.projects.map((project) => {
-                          const style = accentStyles[project.accent];
-                          return (
-                            <button
-                              key={project.id}
-                              type="button"
-                              onClick={() => setSelectedProject(project)}
-                              className={`group/card relative text-left p-5 rounded-2xl bg-white/[0.025] hover:bg-white/[0.05] border border-white/[0.07] ${style.borderHover} transition-all duration-300 hover:-translate-y-0.5 flex flex-col justify-between overflow-hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/60 cursor-pointer`}
-                            >
-                              <div
-                                aria-hidden="true"
-                                className={`absolute -top-10 -right-10 w-32 h-32 rounded-full bg-gradient-to-br ${style.glow} blur-2xl opacity-0 group-hover/card:opacity-100 transition-opacity duration-500 pointer-events-none`}
-                              />
-
-                              <div className="relative z-10">
-                                <div className="flex items-start justify-between gap-3 mb-3.5">
-                                  <div
-                                    className={`w-10 h-10 rounded-xl border flex items-center justify-center flex-shrink-0 transition-transform duration-300 group-hover/card:scale-105 ${style.iconBg} ${style.iconText}`}
-                                  >
-                                    <ProjectIcon
-                                      icon={project.icon}
-                                      className="w-5 h-5"
-                                    />
-                                  </div>
-                                  {project.isConfidential && (
-                                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-white/[0.04] border border-white/[0.08] text-[10px] font-mono text-slate-400">
-                                      <Lock className="w-2.5 h-2.5 text-amber-400/80" />
-                                      Internal
-                                    </span>
-                                  )}
-                                </div>
-
-                                <p
-                                  className={`text-[10px] font-mono uppercase tracking-wider mb-1 ${style.iconText}`}
-                                >
-                                  {project.category}
-                                </p>
-                                <h4 className="text-base font-bold text-white mb-2 leading-snug group-hover/card:text-cyan-100 transition-colors">
-                                  {project.shortTitle}
-                                </h4>
-                                <p className="text-slate-400 text-xs sm:text-[13px] leading-relaxed line-clamp-2 mb-4">
-                                  {project.summary}
-                                </p>
-                              </div>
-
-                              <div className="relative z-10 pt-3.5 border-t border-white/[0.06] flex items-center justify-between text-xs font-medium text-slate-400 group-hover/card:text-white transition-colors">
-                                <span>Lihat Ringkasan</span>
-                                <ArrowRight className="w-3.5 h-3.5 group-hover/card:translate-x-1 transition-transform" />
-                              </div>
-                            </button>
-                          );
-                        })}
-                      </div>
+                  {/* Right Meta Pills */}
+                  <div className="flex flex-row flex-wrap lg:flex-col lg:items-end gap-2 text-xs">
+                    <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#252529] border border-[#303032] text-[#f7f4ef] font-mono tabular-nums">
+                      <Calendar className="w-3.5 h-3.5 text-[#a3a3a3]" />
+                      <span>{exp.period}</span>
                     </div>
-                  )}
-
-                  {/* Structured Task Cards (KIP DKI Jakarta) */}
-                  {exp.tasks && exp.tasks.length > 0 && (
-                    <div className="relative z-10 grid md:grid-cols-2 gap-4">
-                      {exp.tasks.map((task) => (
-                        <div
-                          key={task.title}
-                          className="p-5 rounded-2xl bg-white/[0.02] border border-white/[0.06] hover:border-blue-500/25 transition-all duration-300 flex flex-col justify-between gap-4"
-                        >
-                          <div>
-                            <h4 className="text-[11px] font-bold text-blue-400 uppercase tracking-[0.2em] mb-2.5 flex items-center gap-2">
-                              <span className="w-1.5 h-1.5 rounded-full bg-blue-400" />
-                              {task.title}
-                            </h4>
-                            <p className="text-slate-400 text-sm leading-relaxed">
-                              {task.desc}
-                            </p>
-                          </div>
-                          <div className="flex flex-wrap gap-1.5 pt-3 border-t border-white/[0.05]">
-                            {task.tags.map((tag) => (
-                              <span
-                                key={tag}
-                                className="px-2 py-0.5 rounded-md bg-white/[0.03] border border-white/[0.06] text-[10px] font-mono text-slate-400"
-                              >
-                                {tag}
-                              </span>
-                            ))}
-                          </div>
-                        </div>
-                      ))}
+                    <div className="inline-flex items-center gap-1.5 px-2.5 py-1 text-[#a3a3a3]">
+                      <MapPin className="w-3.5 h-3.5 text-[#a3a3a3]" />
+                      <span>{exp.location}</span>
                     </div>
-                  )}
+                    {exp.documentLink && (
+                      <a
+                        href={exp.documentLink.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-[#303032] bg-white/[0.04] hover:bg-white/[0.09] text-[#fcfbf9] font-medium transition-colors"
+                      >
+                        <span>{exp.documentLink.label}</span>
+                        <ArrowUpRight className="w-3.5 h-3.5" />
+                      </a>
+                    )}
+                  </div>
                 </div>
+
+                {/* Overview */}
+                <p className="text-[#c2c2c1] text-sm sm:text-[15px] leading-[1.65] mb-6 max-w-3xl">
+                  {exp.overview}
+                </p>
+
+                {/* Interactive Project Cards Grid */}
+                {exp.projects && exp.projects.length > 0 && (
+                  <div>
+                    <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
+                      <div className="flex items-center gap-2 text-[12px] font-medium uppercase tracking-[0.06em] text-[#a3a3a3]">
+                        <Layers className="w-3.5 h-3.5 text-[#fd9fcb]" />
+                        <span>Proyek Utama ({exp.projects.length})</span>
+                      </div>
+                      {exp.confidentialBanner && (
+                        <span className="inline-flex items-center gap-1.5 text-[11px] text-[#fd429c] bg-[#421e32] px-2.5 py-0.5 rounded-[6px] font-medium">
+                          <Lock className="w-3 h-3" />
+                          <span>Internal · tanpa data asli</span>
+                        </span>
+                      )}
+                    </div>
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      {exp.projects.map((project) => {
+                        const style = accentStyles[project.accent];
+                        return (
+                          <button
+                            key={project.id}
+                            type="button"
+                            onClick={() => setSelectedProject(project)}
+                            className="group/card text-left p-5 rounded-[20px] bg-[#19191b] hover:bg-[#222226] border border-[#303032] hover:border-white/20 transition-all duration-200 flex flex-col justify-between focus:outline-none focus-visible:ring-2 focus-visible:ring-[#f7f4ef] cursor-pointer"
+                          >
+                            <div>
+                              <div className="flex items-start justify-between gap-3 mb-3.5">
+                                <div
+                                  className={`w-10 h-10 rounded-[12px] border flex items-center justify-center flex-shrink-0 ${style.iconBg} ${style.iconText}`}
+                                >
+                                  <ProjectIcon
+                                    icon={project.icon}
+                                    className="w-5 h-5"
+                                  />
+                                </div>
+                                {project.isConfidential && (
+                                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-[6px] bg-[#421e32] text-[#fd9fcb] text-[11px] font-medium">
+                                    <Lock className="w-2.5 h-2.5 text-[#fd429c]" />
+                                    Internal
+                                  </span>
+                                )}
+                              </div>
+
+                              <p className="text-[11px] font-mono uppercase tracking-[0.04em] text-[#a3a3a3] mb-1">
+                                {project.category}
+                              </p>
+                              <h4 className="text-[17px] font-medium text-[#f7f4ef] mb-2 leading-snug">
+                                {project.shortTitle}
+                              </h4>
+                              <p className="text-[#a3a3a3] text-[13.5px] leading-[1.55] line-clamp-2 mb-4">
+                                {project.summary}
+                              </p>
+                            </div>
+
+                            <div className="pt-3.5 border-t border-[#28282a] flex items-center justify-between text-[13px] font-medium text-[#f7f4ef]">
+                              <span>Lihat Ringkasan</span>
+                              <ArrowRight className="w-3.5 h-3.5 text-[#c2c2c1] group-hover/card:translate-x-1 group-hover/card:text-[#f7f4ef] transition-all" />
+                            </div>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                )}
+
+                {/* Structured Task Cards (KIP DKI Jakarta) */}
+                {exp.tasks && exp.tasks.length > 0 && (
+                  <div className="grid md:grid-cols-2 gap-4">
+                    {exp.tasks.map((task) => (
+                      <div
+                        key={task.title}
+                        className="p-5 rounded-[20px] bg-[#252529]/70 border border-[#303032] flex flex-col justify-between gap-4"
+                      >
+                        <div>
+                          <h4 className="text-[12px] font-medium text-[#f7f4ef] uppercase tracking-[0.06em] mb-2 flex items-center gap-2">
+                            <span className="w-1.5 h-1.5 rounded-full bg-[#fd9fcb]" />
+                            {task.title}
+                          </h4>
+                          <p className="text-[#c2c2c1] text-[14px] leading-[1.6]">
+                            {task.desc}
+                          </p>
+                        </div>
+                        <div className="flex flex-wrap gap-1.5 pt-3 border-t border-[#303032]">
+                          {task.tags.map((tag) => (
+                            <span
+                              key={tag}
+                              className="px-2 py-0.5 rounded-[6px] bg-[#19191b] border border-[#303032] text-[11px] font-mono text-[#c2c2c1]"
+                            >
+                              {tag}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                )}
               </div>
             </motion.div>
           ))}
         </div>
       </div>
 
-      {/* ===== REDESIGNED CLEAN PROJECT MODAL (PORTALED TO BODY) ===== */}
+      {/* ===== SUNO DARK PROJECT MODAL (PORTALED TO BODY) ===== */}
       {isClient &&
         createPortal(
           <AnimatePresence>
@@ -386,40 +333,29 @@ export function ExperienceSection() {
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
-                  transition={{ duration: 0.18 }}
+                  transition={{ duration: 0.16 }}
                   onClick={() => setSelectedProject(null)}
-                  className="fixed inset-0 z-[9999] bg-[#02010c]/80 backdrop-blur-lg flex items-center justify-center p-4 sm:p-6"
+                  className="fixed inset-0 z-[9999] bg-black/75 backdrop-blur-md flex items-center justify-center p-4 sm:p-6"
                   role="dialog"
                   aria-modal="true"
                   aria-labelledby="modal-project-title"
                 >
                   <motion.div
-                    initial={{ opacity: 0, scale: 0.94, y: 18 }}
+                    initial={{ opacity: 0, scale: 0.96, y: 12 }}
                     animate={{ opacity: 1, scale: 1, y: 0 }}
-                    exit={{ opacity: 0, scale: 0.96, y: 12 }}
-                    transition={{
-                      type: "spring",
-                      stiffness: 360,
-                      damping: 30,
-                    }}
+                    exit={{ opacity: 0, scale: 0.97, y: 8 }}
+                    transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
                     onClick={(e) => e.stopPropagation()}
-                    className={`relative w-full max-w-xl max-h-[88vh] overflow-y-auto rounded-[28px] bg-[#0a0720]/95 border border-white/[0.12] ${style.ring} overflow-x-hidden`}
+                    className="relative w-full max-w-xl max-h-[88vh] overflow-y-auto rounded-[24px] bg-[#19191b] border border-[#303032] overflow-x-hidden"
                   >
-                    {/* Atmospheric Header Spotlight */}
-                    <div className="relative px-6 pt-6 pb-5 sm:px-8 sm:pt-7 sm:pb-6 border-b border-white/[0.07] overflow-hidden">
-                      <div
-                        aria-hidden="true"
-                        className={`absolute -top-20 -left-12 w-60 h-60 rounded-full blur-3xl opacity-45 pointer-events-none ${style.spotlight}`}
-                      />
-                      <div
-                        aria-hidden="true"
-                        className="absolute -bottom-24 -right-12 w-56 h-56 rounded-full bg-cyan-500/10 blur-3xl pointer-events-none"
-                      />
-
-                      <div className="relative z-10 flex items-start justify-between gap-4">
+                    {/* Header with Subtle Aura */}
+                    <div
+                      className={`relative px-6 pt-6 pb-5 sm:px-7 sm:pt-7 sm:pb-6 border-b border-[#28282a] bg-gradient-to-br ${style.aura}`}
+                    >
+                      <div className="flex items-start justify-between gap-4">
                         <div className="flex items-center gap-3.5">
                           <div
-                            className={`w-12 h-12 rounded-2xl border flex items-center justify-center flex-shrink-0 shadow-inner ${style.iconBg} ${style.iconText}`}
+                            className={`w-12 h-12 rounded-[14px] border flex items-center justify-center flex-shrink-0 ${style.iconBg} ${style.iconText}`}
                           >
                             <ProjectIcon
                               icon={selectedProject.icon}
@@ -429,18 +365,18 @@ export function ExperienceSection() {
                           <div>
                             <div className="flex flex-wrap items-center gap-2 mb-1">
                               <span
-                                className={`text-[10px] font-mono font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-full border ${style.badge}`}
+                                className={`text-[11px] font-medium px-2.5 py-0.5 rounded-[6px] border ${style.badge}`}
                               >
                                 {selectedProject.category}
                               </span>
                               {selectedProject.isConfidential && (
-                                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-white/[0.05] border border-white/[0.1] text-slate-300 text-[10px] font-mono">
-                                  <Lock className="w-2.5 h-2.5 text-amber-400" />
+                                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-[6px] bg-[#421e32] text-[#fd429c] text-[11px] font-semibold">
+                                  <Lock className="w-2.5 h-2.5" />
                                   Internal
                                 </span>
                               )}
                             </div>
-                            <p className="text-xs text-slate-400">
+                            <p className="text-[12px] text-[#a3a3a3]">
                               Dit. P3K3 · Kementerian Ketenagakerjaan RI
                             </p>
                           </div>
@@ -450,7 +386,7 @@ export function ExperienceSection() {
                           type="button"
                           onClick={() => setSelectedProject(null)}
                           aria-label="Tutup"
-                          className="w-9 h-9 rounded-full bg-white/[0.05] hover:bg-white/[0.12] border border-white/[0.08] flex items-center justify-center text-slate-400 hover:text-white transition-all cursor-pointer flex-shrink-0"
+                          className="w-10 h-10 rounded-full bg-[#1c1c1f] hover:bg-[#313032] border border-[#303032] flex items-center justify-center text-[#f7f4ef] transition-colors cursor-pointer flex-shrink-0"
                         >
                           <X className="w-4 h-4" />
                         </button>
@@ -458,33 +394,32 @@ export function ExperienceSection() {
 
                       <h3
                         id="modal-project-title"
-                        className="relative z-10 text-xl sm:text-2xl font-bold text-white tracking-tight leading-snug mt-4"
+                        className="text-[22px] sm:text-[24px] font-medium text-[#fcfbf9] tracking-[-0.015em] leading-snug mt-4"
                       >
                         {selectedProject.title}
                       </h3>
-                      <p className="relative z-10 text-sm text-slate-300/90 leading-relaxed mt-2">
+                      <p className="text-[14px] text-[#c2c2c1] leading-[1.6] mt-2">
                         {selectedProject.summary}
                       </p>
                     </div>
 
                     {/* Modal Body */}
-                    <div className="px-6 py-5 sm:px-8 sm:py-6 space-y-5">
-                      {/* 3 Clean Highlight Rows */}
+                    <div className="px-6 py-5 sm:px-7 sm:py-6 space-y-5 bg-[#19191b]">
                       <div className="space-y-2.5">
-                        <p className="text-[11px] font-mono uppercase tracking-[0.18em] text-slate-500">
+                        <p className="text-[11px] font-mono uppercase tracking-[0.06em] text-[#a3a3a3]">
                           Poin Utama
                         </p>
                         {selectedProject.methodology.map((item, i) => (
                           <div
                             key={i}
-                            className="flex items-start gap-3.5 p-3.5 rounded-2xl bg-white/[0.025] border border-white/[0.06]"
+                            className="flex items-start gap-3 p-3.5 rounded-[14px] bg-[#252529]/70 border border-[#303032]"
                           >
                             <span
-                              className={`w-6 h-6 rounded-lg border text-[11px] font-mono font-bold flex items-center justify-center flex-shrink-0 mt-0.5 ${style.numBadge}`}
+                              className={`w-6 h-6 rounded-[6px] border text-[11px] font-mono font-semibold flex items-center justify-center flex-shrink-0 mt-0.5 tabular-nums ${style.numBadge}`}
                             >
                               {i + 1}
                             </span>
-                            <p className="text-[13.5px] text-slate-200 leading-relaxed">
+                            <p className="text-[13.5px] text-[#f7f4ef] leading-[1.6]">
                               {item}
                             </p>
                           </div>
@@ -496,7 +431,7 @@ export function ExperienceSection() {
                         {selectedProject.stack.map((tech) => (
                           <span
                             key={tech}
-                            className="px-3 py-1 rounded-full bg-white/[0.04] border border-white/[0.08] text-[11px] font-mono text-slate-300"
+                            className="px-2.5 py-1 rounded-[6px] bg-[#252529] border border-[#303032] text-[12px] font-mono text-[#c2c2c1]"
                           >
                             {tech}
                           </span>
@@ -504,18 +439,18 @@ export function ExperienceSection() {
                       </div>
                     </div>
 
-                    {/* Clean Compact Footer */}
-                    <div className="px-6 py-4 sm:px-8 bg-white/[0.02] border-t border-white/[0.07] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                      <div className="flex items-center gap-2 text-[11.5px] text-slate-400">
-                        <ShieldCheck className="w-4 h-4 text-amber-400 flex-shrink-0" />
-                        <span>Data asli & kode sumber bersifat rahasia</span>
+                    {/* Footer */}
+                    <div className="px-6 py-4 sm:px-7 bg-[#141416] border-t border-[#28282a] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                      <div className="flex items-center gap-2 text-[12px] text-[#a3a3a3]">
+                        <ShieldCheck className="w-4 h-4 text-[#fd429c] flex-shrink-0" />
+                        <span>Data asli &amp; kode sumber bersifat rahasia</span>
                       </div>
 
                       <div className="flex items-center gap-2.5 self-end sm:self-auto">
                         <button
                           type="button"
                           onClick={() => setSelectedProject(null)}
-                          className="px-4 py-2 rounded-xl text-xs font-medium text-slate-400 hover:text-white hover:bg-white/[0.06] transition-colors cursor-pointer"
+                          className="px-4 py-2 rounded-full border border-[#303032] bg-white/[0.04] hover:bg-white/[0.09] text-[13px] font-medium text-[#fcfbf9] transition-colors cursor-pointer"
                         >
                           Tutup
                         </button>
@@ -523,7 +458,7 @@ export function ExperienceSection() {
                           <Link
                             href={`/proyek#${selectedProject.showcaseId}`}
                             onClick={() => setSelectedProject(null)}
-                            className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-gradient-to-r text-white text-xs font-semibold transition-all shadow-lg ${style.button}`}
+                            className="inline-flex items-center gap-1.5 px-5 py-2 rounded-full bg-[#f7f4ef] hover:bg-[#fcfbf9] text-[#101012] text-[13px] font-medium transition-colors"
                           >
                             <span>Showcase</span>
                             <ArrowRight className="w-3.5 h-3.5" />

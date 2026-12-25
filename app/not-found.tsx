@@ -4,26 +4,31 @@ import { ArrowLeft } from "lucide-react";
 
 export default function NotFound() {
   return (
-    <main className="min-h-screen bg-[#030014] text-slate-300 font-sans relative flex flex-col items-center justify-center px-6 text-center overflow-hidden">
-      <div className="fixed inset-0 pointer-events-none z-0 gradient-mesh" />
-      <div className="orb w-[450px] h-[450px] bg-blue-600/[0.07] top-[15%] left-[20%]" />
-      <div className="orb w-[380px] h-[380px] bg-purple-600/[0.05] bottom-[15%] right-[20%]" />
+    <main className="relative min-h-screen bg-[#101012] text-[#f7f4ef] font-sans flex flex-col items-center justify-center px-6 py-16 overflow-hidden">
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 suno-aura-band pointer-events-none opacity-65"
+      />
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 suno-grain pointer-events-none opacity-80"
+      />
 
-      <div className="relative z-10 max-w-md space-y-6">
-        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full glass-card text-[11px] font-mono text-cyan-400 uppercase tracking-widest">
-          <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse" />
+      <div className="relative z-10 w-full max-w-md rounded-[24px] bg-[#19191b]/90 backdrop-blur-md border border-[#303032] p-8 sm:p-10 text-center space-y-5">
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-[6px] bg-[#421e32] text-[11px] font-semibold text-[#fd429c] uppercase tracking-[0.06em]">
+          <span className="w-1.5 h-1.5 rounded-full bg-[#fd429c]" aria-hidden="true" />
           Error 404
         </div>
 
-        <h1 className="text-6xl sm:text-7xl font-extrabold tracking-tight text-white">
-          <span className="gradient-text">404</span>
+        <h1 className="font-serif font-normal text-[72px] sm:text-[84px] tracking-[-0.02em] leading-none text-[#f7f4ef] tabular-nums">
+          404
         </h1>
 
         <div className="space-y-2">
-          <h2 className="text-xl sm:text-2xl font-bold text-white">
+          <h2 className="text-[20px] sm:text-[22px] font-medium text-[#fcfbf9]">
             Halaman Tidak Ditemukan
           </h2>
-          <p className="text-sm text-slate-400 leading-relaxed">
+          <p className="text-[14px] text-[#a3a3a3] leading-[1.6]">
             Maaf, halaman yang kamu tuju tidak tersedia atau sudah dipindahkan.
           </p>
         </div>
@@ -31,7 +36,7 @@ export default function NotFound() {
         <div className="pt-2">
           <Link
             href="/"
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-blue-600 to-cyan-600 hover:from-blue-500 hover:to-cyan-500 text-white text-sm font-semibold transition-all shadow-lg shadow-blue-600/20"
+            className="inline-flex items-center gap-2 h-11 px-6 rounded-full bg-[#f7f4ef] hover:bg-[#fcfbf9] text-[#101012] text-[14px] font-medium transition-colors"
           >
             <ArrowLeft className="w-4 h-4" />
             <span>Kembali ke Beranda</span>
